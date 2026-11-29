@@ -1116,7 +1116,33 @@
                             <p>Nuvvu thinnava 😂</p>
                             <div class="text-[10px] text-emerald-200 text-right mt-1">8:32 am ✓✓</div>
                         </div>
+
+                        <!-- Live Buddies-Only Chat Stream -->
+                        <div class="text-center pt-1">
+                            <span class="bg-[#182229] text-pink-300 text-[11px] font-semibold px-3 py-1 rounded-lg shadow">🔒 Fab 8 Buddies-Only Live Chat</span>
+                        </div>
+                        <div id="live-squad-chat-messages" class="space-y-2.5 max-h-[270px] overflow-y-auto pr-1"></div>
                     </div>
+
+                    <!-- WhatsApp-Style Live Message Input Bar (Restricted to The Fab 8 Buddies Only) -->
+                    <form id="squad-chat-form" class="bg-[#202c33] px-3 py-2.5 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <select id="chat-buddy-sender" aria-label="Select Buddy" class="px-3 py-2 rounded-xl bg-[#2a3942] border border-emerald-500/30 text-emerald-300 font-bold text-xs focus:outline-none focus:ring-1 focus:ring-emerald-400">
+                            <option value="Gowri">Gowri 🌪️</option>
+                            <option value="Sai">Sai 🗺️</option>
+                            <option value="Shashi">Shashi 🎙️</option>
+                            <option value="Gopi">Gopi 😂</option>
+                            <option value="Alisha">Alisha 🔥</option>
+                            <option value="Mohan">Mohan ⏳</option>
+                            <option value="Minni">Minni 🌙</option>
+                            <option value="Yuvaraj">Yuvaraj 🍔</option>
+                        </select>
+                        <div class="flex items-center gap-2 flex-1">
+                            <input type="text" id="squad-chat-input" placeholder="Type a message for the Fab 8..." required class="flex-1 px-3.5 py-2 rounded-full bg-[#2a3942] text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-emerald-400">
+                            <button type="submit" aria-label="Send message" class="w-9 h-9 rounded-full bg-[#00a884] hover:bg-[#029676] text-white font-bold flex items-center justify-center shrink-0 shadow transition cursor-pointer">
+                                ➤
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
 
@@ -1924,7 +1950,9 @@
         // ==========================================
         const WISHES_LOCAL_KEY = 'bbf_fab8_floating_wishes_v1';
         const DELETED_IDS_LOCAL_KEY = 'bbf_fab8_deleted_wish_ids_v1';
+        const SQUAD_CHAT_LOCAL_KEY = 'bbf_fab8_live_chat_v1';
         const MQTT_RETAINED_TOPIC = 'best-buddies-forever-fab8-2022/retained-wishes-v4';
+        const MQTT_CHAT_TOPIC = 'best-buddies-forever-fab8-2022/retained-chat-v1';
         const MQTT_BROKERS = [
             { name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
             { name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' }
@@ -1932,9 +1960,22 @@
 
         let wishesData = [];
         let deletedWishIds = new Set();
+        let squadChatMessages = [];
         let floatingVisible = true;
         let mqttClients = [];
         let squadBroadcast = null;
+        let chatBroadcast = null;
+
+        const buddyChatMeta = {
+            Gowri: { emoji: '🌪️', color: 'text-pink-400' },
+            Sai: { emoji: '🗺️', color: 'text-amber-400' },
+            Shashi: { emoji: '🎙️', color: 'text-purple-400' },
+            Gopi: { emoji: '😂', color: 'text-cyan-400' },
+            Alisha: { emoji: '🔥', color: 'text-rose-400' },
+            Mohan: { emoji: '⏳', color: 'text-sky-400' },
+            Minni: { emoji: '🌙', color: 'text-violet-400' },
+            Yuvaraj: { emoji: '🍔', color: 'text-orange-400' }
+        };
 
         try {
             if ('BroadcastChannel' in window) {
@@ -1948,6 +1989,15 @@
                         wishesData = mergeWishesLists(ev.data.wishes, wishesData);
                         persistWishesLocally();
                         renderFloatingWishes();
+                    }
+                };
+
+                chatBroadcast = new BroadcastChannel('bbf_fab8_chat_channel');
+                chatBroadcast.onmessage = (ev) => {
+                    if (ev.data && Array.isArray(ev.data.messages)) {
+                        squadChatMessages = mergeChatLists(ev.data.messages, squadChatMessages);
+                        persistChatLocally();
+                        renderSquadChat();
                     }
                 };
             }
@@ -2109,14 +2159,28 @@
                         if (syncPill) {
                             syncPill.textContent = '🟢 Live Multi-Device Sync Active';
                         }
-                        client.subscribe(MQTT_RETAINED_TOPIC, { qos: 1 }, () => {
+                        client.subscribe([MQTT_RETAINED_TOPIC, MQTT_CHAT_TOPIC], { qos: 1 }, () => {
                             if (wishesData.length > 0 || deletedWishIds.size > 0) {
                                 publishRetainedStateToAllBrokers();
+                            }
+                            if (squadChatMessages.length > 0) {
+                                publishSquadChatToAllBrokers();
                             }
                         });
                     });
 
                     client.on('message', (topic, message) => {
+                        if (topic === MQTT_CHAT_TOPIC) {
+                            try {
+                                const chatData = JSON.parse(message.toString());
+                                if (chatData && Array.isArray(chatData.messages)) {
+                                    squadChatMessages = mergeChatLists(chatData.messages, squadChatMessages);
+                                    persistChatLocally();
+                                    renderSquadChat();
+                                }
+                            } catch (e) {}
+                            return;
+                        }
                         if (topic !== MQTT_RETAINED_TOPIC) return;
                         try {
                             const data = JSON.parse(message.toString());
@@ -2871,178 +2935,169 @@
         // ==========================================
         // 10. AUTO-EMAIL TO mk9860490@gmail.com & SHAREABLE CARD MODAL
         // ==========================================
-        let currentCardPayload = null;
+        // 4B. BUDDIES-ONLY WHATSAPP LIVE GROUP CHAT
+        // ==========================================
+        function loadSavedChatOnBoot() {
+            try {
+                const raw = localStorage.getItem(SQUAD_CHAT_LOCAL_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        squadChatMessages = mergeChatLists(parsed, []);
+                    }
+                }
+            } catch (e) {}
+        }
 
-        function sendCardAndOpenShareModal(payload) {
-            currentCardPayload = payload;
-            const modal = document.getElementById('share-card-modal');
-            const badgeEl = document.getElementById('email-delivery-badge');
-            const cardTypeEl = document.getElementById('card-badge-type');
-            const cardHeadlineEl = document.getElementById('card-headline');
-            const cardBodyEl = document.getElementById('card-body-text');
-            const cardAuthorEl = document.getElementById('card-author-tag');
-            const mailtoBtn = document.getElementById('mailto-fallback-btn');
+        function persistChatLocally() {
+            try {
+                localStorage.setItem(SQUAD_CHAT_LOCAL_KEY, JSON.stringify(squadChatMessages.slice(-80)));
+            } catch (e) {}
+        }
 
-            if (cardTypeEl) cardTypeEl.textContent = payload.type;
-            if (cardHeadlineEl) cardHeadlineEl.textContent = payload.headline;
-            if (cardBodyEl) cardBodyEl.textContent = payload.body;
-            if (cardAuthorEl) cardAuthorEl.textContent = `— ${payload.author}`;
+        function mergeChatLists(listA, listB) {
+            const map = new Map();
+            [...(Array.isArray(listA) ? listA : []), ...(Array.isArray(listB) ? listB : [])].forEach(msg => {
+                if (!msg || !msg.id || !msg.sender || !msg.text) return;
+                if (!buddyChatMeta[msg.sender]) return; // Strict Fab 8 buddies-only check
+                const existing = map.get(msg.id);
+                if (!existing) {
+                    map.set(msg.id, {
+                        id: String(msg.id),
+                        sender: msg.sender,
+                        text: String(msg.text),
+                        time: msg.time || 'Now',
+                        createdAt: msg.createdAt || Date.now(),
+                        reactions: Array.isArray(msg.reactions) ? [...msg.reactions] : []
+                    });
+                } else {
+                    const mergedReacts = Array.from(new Set([...(existing.reactions || []), ...(msg.reactions || [])]));
+                    existing.reactions = mergedReacts;
+                }
+            });
+            return Array.from(map.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)).slice(-80);
+        }
 
-            const emailSubject = encodeURIComponent(`😍Best buddies forever🥳 | ${payload.type} from ${payload.author}`);
-            const emailBody = encodeURIComponent(
-                `😍Best buddies forever🥳 (4th Anniversary: 13/11/2022 - 13/11/2026)\n\n` +
-                `Card Type: ${payload.type}\n` +
-                `Title: ${payload.headline}\n` +
-                `Message: ${payload.body}\n` +
-                `Submitted By: ${payload.author}`
-            );
-            if (mailtoBtn) {
-                mailtoBtn.href = `mailto:mk9860490@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+        function publishSquadChatToAllBrokers() {
+            const payloadObj = {
+                messages: squadChatMessages.slice(-80),
+                updatedAt: Date.now()
+            };
+            const payloadStr = JSON.stringify(payloadObj);
+
+            if (chatBroadcast) {
+                try { chatBroadcast.postMessage(payloadObj); } catch (e) {}
             }
 
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-
-            if (badgeEl) {
-                badgeEl.textContent = '✉️ Sending card to mk9860490@gmail.com...';
-            }
-
-            fetch('https://formsubmit.co/ajax/mk9860490@gmail.com', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    _subject: `😍Best buddies forever🥳 - ${payload.type}`,
-                    _template: 'box',
-                    Group: '😍Best buddies forever🥳 (Est. 13/11/2022)',
-                    Card_Type: payload.type,
-                    Headline: payload.headline,
-                    Message: payload.body,
-                    From_Buddy: payload.author
-                })
-            })
-            .then(res => res.json())
-            .then(() => {
-                if (badgeEl) badgeEl.textContent = '✅ Sent to mk9860490@gmail.com!';
-            })
-            .catch(() => {
-                if (badgeEl) badgeEl.textContent = '✉️ Card Ready (Use Email Backup if offline)';
+            mqttClients.forEach(client => {
+                if (client && client.connected) {
+                    try {
+                        client.publish(MQTT_CHAT_TOPIC, payloadStr, { qos: 1, retain: true });
+                    } catch (e) {}
+                }
             });
         }
 
-        function closeShareModal() {
-            const modal = document.getElementById('share-card-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        function renderCardToCanvas() {
-            const canvas = document.getElementById('card-export-canvas');
-            if (!canvas || !currentCardPayload) return null;
-            const ctx = canvas.getContext('2d');
-
-            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-            grad.addColorStop(0, '#1e1b4b');
-            grad.addColorStop(0.5, '#581c87');
-            grad.addColorStop(1, '#831843');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.strokeStyle = 'rgba(244, 114, 182, 0.55)';
-            ctx.lineWidth = 6;
-            ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
-
-            ctx.fillStyle = '#fde047';
-            ctx.font = 'bold 26px sans-serif';
-            ctx.fillText('😍 Best buddies forever 🥳  •  4TH ANNIVERSARY', 54, 78);
-
-            ctx.fillStyle = '#f9a8d4';
-            ctx.font = 'bold 22px sans-serif';
-            ctx.fillText(currentCardPayload.type, 54, 128);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 38px sans-serif';
-            ctx.fillText(currentCardPayload.headline.slice(0, 44), 54, 188);
-
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.30)';
-            ctx.fillRect(54, 218, canvas.width - 108, 210);
-
-            ctx.fillStyle = '#f8fafc';
-            ctx.font = '26px sans-serif';
-            const words = currentCardPayload.body.split(' ');
-            let line = '';
-            let y = 266;
-            for (let i = 0; i < words.length; i++) {
-                const testLine = line + words[i] + ' ';
-                if (ctx.measureText(testLine).width > canvas.width - 150 && i > 0) {
-                    ctx.fillText(line, 76, y);
-                    line = words[i] + ' ';
-                    y += 38;
-                    if (y > 400) break;
-                } else {
-                    line = testLine;
-                }
-            }
-            ctx.fillText(line, 76, y);
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = 'bold 22px sans-serif';
-            ctx.fillText(`— ${currentCardPayload.author}`, 54, 482);
-            ctx.fillText('13/11/2022 – 13/11/2026 • Fab 8 Squad', canvas.width - 430, 482);
-
-            return canvas;
-        }
-
-        function downloadCardAsImage() {
-            const canvas = renderCardToCanvas();
-            if (!canvas) return;
-            const link = document.createElement('a');
-            link.download = 'Best-Buddies-Forever-4th-Anniversary-Card.png';
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-            showToast('Card image downloaded! 🖼️', '✅');
-        }
-
-        function shareCardToWhatsApp() {
-            if (!currentCardPayload) return;
-            const shareText =
-                `*😍Best buddies forever🥳 — 4th Anniversary Card!*\n` +
-                `📅 _13/11/2022 – 13/11/2026 (Fab 8 Squad)_\n\n` +
-                `*${currentCardPayload.type}*\n` +
-                `*${currentCardPayload.headline}*\n` +
-                `"${currentCardPayload.body}"\n` +
-                `— *${currentCardPayload.author}*`;
-
-            const canvas = renderCardToCanvas();
-            if (canvas && navigator.canShare && navigator.share) {
-                canvas.toBlob(async (blob) => {
-                    try {
-                        const file = new File([blob], 'Best-Buddies-4th-Anniversary.png', { type: 'image/png' });
-                        if (navigator.canShare({ files: [file] })) {
-                            await navigator.share({
-                                title: '😍Best buddies forever🥳',
-                                text: shareText,
-                                files: [file]
-                            });
-                            return;
-                        }
-                    } catch (err) {}
-                    window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
-                }, 'image/png');
+        function reactToSquadChatMessage(msgId, emoji) {
+            const target = squadChatMessages.find(m => m.id === msgId);
+            if (!target) return;
+            if (!Array.isArray(target.reactions)) target.reactions = [];
+            if (!target.reactions.includes(emoji)) {
+                target.reactions.push(emoji);
             } else {
-                window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
+                target.reactions = target.reactions.filter(r => r !== emoji);
             }
+            persistChatLocally();
+            renderSquadChat();
+            publishSquadChatToAllBrokers();
+        }
+
+        function renderSquadChat() {
+            const container = document.getElementById('live-squad-chat-messages');
+            const activeBuddy = document.getElementById('chat-buddy-sender')?.value || 'Gowri';
+            if (!container) return;
+
+            if (squadChatMessages.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-3 text-[11px] text-slate-400">
+                        Pick your buddy name below and drop a live message in <strong class="text-emerald-300">😍Best buddies forever🥳</strong>!
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = squadChatMessages.map(msg => {
+                const isOwn = msg.sender === activeBuddy;
+                const meta = buddyChatMeta[msg.sender] || { emoji: '🥳', color: 'text-emerald-300' };
+                const bubbleStyle = isOwn
+                    ? 'bg-[#005c4b] text-white rounded-2xl rounded-tr-none ml-auto'
+                    : 'bg-[#202c33] text-slate-100 rounded-2xl rounded-tl-none';
+                const reactionsHtml = (msg.reactions && msg.reactions.length > 0)
+                    ? `<span class="inline-block mt-1 bg-[#182229] px-2 py-0.5 rounded-full text-xs">${msg.reactions.join(' ')}</span>`
+                    : '';
+
+                return `
+                    <div class="${bubbleStyle} p-3 max-w-[85%] shadow-sm group relative">
+                        ${!isOwn ? `<div class="text-[11px] font-bold ${meta.color} mb-0.5">${escapeHTML(msg.sender)} ${meta.emoji}</div>` : ''}
+                        <p class="break-words leading-snug">${escapeHTML(msg.text)}</p>
+                        <div class="flex items-center justify-between gap-3 mt-1">
+                            <div class="flex items-center gap-1 opacity-80 hover:opacity-100">
+                                <button type="button" onclick="reactToSquadChatMessage('${escapeHTML(msg.id)}', '❤️')" class="text-[11px] hover:scale-125 transition cursor-pointer" title="React ❤️">❤️</button>
+                                <button type="button" onclick="reactToSquadChatMessage('${escapeHTML(msg.id)}', '😂')" class="text-[11px] hover:scale-125 transition cursor-pointer" title="React 😂">😂</button>
+                                <button type="button" onclick="reactToSquadChatMessage('${escapeHTML(msg.id)}', '🔥')" class="text-[11px] hover:scale-125 transition cursor-pointer" title="React 🔥">🔥</button>
+                            </div>
+                            <span class="text-[10px] ${isOwn ? 'text-emerald-200' : 'text-slate-400'}">${escapeHTML(msg.time)}${isOwn ? ' ✓✓' : ''}</span>
+                        </div>
+                        ${reactionsHtml}
+                    </div>
+                `;
+            }).join('');
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        const chatBuddySelectEl = document.getElementById('chat-buddy-sender');
+        if (chatBuddySelectEl) {
+            chatBuddySelectEl.addEventListener('change', renderSquadChat);
+        }
+
+        const squadChatForm = document.getElementById('squad-chat-form');
+        if (squadChatForm) {
+            squadChatForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const senderSelect = document.getElementById('chat-buddy-sender');
+                const inputEl = document.getElementById('squad-chat-input');
+                const sender = senderSelect ? senderSelect.value : '';
+                const text = inputEl ? inputEl.value.trim() : '';
+
+                if (!buddyChatMeta[sender]) {
+                    showToast('Only the Fab 8 buddies can send messages here! 🔒', '⚠️');
+                    return;
+                }
+                if (!text) return;
+
+                const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                squadChatMessages.push({
+                    id: `chat_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                    sender,
+                    text,
+                    time: nowStr,
+                    createdAt: Date.now(),
+                    reactions: []
+                });
+
+                inputEl.value = '';
+                persistChatLocally();
+                renderSquadChat();
+                publishSquadChatToAllBrokers();
+            });
         }
 
         // Initialize all sections cleanly on page load
         loadSavedWishesOnBoot();
+        loadSavedChatOnBoot();
         renderFloatingWishes();
+        renderSquadChat();
         initMqttCloudSync();
         renderHotPotatoRing(-1, false);
         initMemoryGame();

@@ -1137,7 +1137,11 @@
                             <option value="Yuvaraj">Yuvaraj 🍔</option>
                         </select>
                         <div class="flex items-center gap-2 flex-1">
-                            <input type="text" id="squad-chat-input" placeholder="Type a message for the Fab 8..." required class="flex-1 px-3.5 py-2 rounded-full bg-[#2a3942] text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-emerald-400">
+                            <input type="text" id="squad-chat-input" placeholder="Type a message or record a voice note..." class="flex-1 px-3.5 py-2 rounded-full bg-[#2a3942] text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-emerald-400">
+                            <button type="button" id="squad-voice-btn" onclick="toggleSquadVoiceRecording()" aria-label="Record voice note" title="Record & Send Voice Note" class="px-3 h-9 rounded-full bg-[#2a3942] hover:bg-rose-600 border border-emerald-500/30 text-emerald-300 hover:text-white font-bold text-xs flex items-center justify-center gap-1 shrink-0 shadow transition cursor-pointer">
+                                <span id="squad-voice-icon">🎙️</span>
+                                <span id="squad-voice-timer" class="hidden text-[11px] font-mono">0:00</span>
+                            </button>
                             <button type="submit" aria-label="Send message" class="w-9 h-9 rounded-full bg-[#00a884] hover:bg-[#029676] text-white font-bold flex items-center justify-center shrink-0 shadow transition cursor-pointer">
                                 ➤
                             </button>
@@ -2958,14 +2962,16 @@
         function mergeChatLists(listA, listB) {
             const map = new Map();
             [...(Array.isArray(listA) ? listA : []), ...(Array.isArray(listB) ? listB : [])].forEach(msg => {
-                if (!msg || !msg.id || !msg.sender || !msg.text) return;
+                if (!msg || !msg.id || !msg.sender || (!msg.text && !msg.audioData)) return;
                 if (!buddyChatMeta[msg.sender]) return; // Strict Fab 8 buddies-only check
                 const existing = map.get(msg.id);
                 if (!existing) {
                     map.set(msg.id, {
                         id: String(msg.id),
                         sender: msg.sender,
-                        text: String(msg.text),
+                        text: String(msg.text || ''),
+                        audioData: msg.audioData || null,
+                        audioDuration: msg.audioDuration || '0:05',
                         time: msg.time || 'Now',
                         createdAt: msg.createdAt || Date.now(),
                         reactions: Array.isArray(msg.reactions) ? [...msg.reactions] : []
@@ -3035,11 +3041,18 @@
                 const reactionsHtml = (msg.reactions && msg.reactions.length > 0)
                     ? `<span class="inline-block mt-1 bg-[#182229] px-2 py-0.5 rounded-full text-xs">${msg.reactions.join(' ')}</span>`
                     : '';
+                const contentHtml = msg.audioData
+                    ? `<div class="flex items-center gap-2 bg-black/25 rounded-xl p-2 my-1">
+                           <span class="text-base">🎙️</span>
+                           <audio controls preload="metadata" src="${msg.audioData}" class="h-8 max-w-[190px] sm:max-w-[220px]"></audio>
+                           <span class="text-[10px] font-mono opacity-80 shrink-0">${escapeHTML(msg.audioDuration || '')}</span>
+                       </div>`
+                    : `<p class="break-words leading-snug">${escapeHTML(msg.text)}</p>`;
 
                 return `
                     <div class="${bubbleStyle} p-3 max-w-[85%] shadow-sm group relative">
                         ${!isOwn ? `<div class="text-[11px] font-bold ${meta.color} mb-0.5">${escapeHTML(msg.sender)} ${meta.emoji}</div>` : ''}
-                        <p class="break-words leading-snug">${escapeHTML(msg.text)}</p>
+                        ${contentHtml}
                         <div class="flex items-center justify-between gap-3 mt-1">
                             <div class="flex items-center gap-1 opacity-80 hover:opacity-100">
                                 <button type="button" onclick="reactToSquadChatMessage('${escapeHTML(msg.id)}', '❤️')" class="text-[11px] hover:scale-125 transition cursor-pointer" title="React ❤️">❤️</button>
@@ -3054,6 +3067,108 @@
             }).join('');
 
             container.scrollTop = container.scrollHeight;
+        }
+
+        // ==========================================
+        // 4C. BUDDIES-ONLY VOICE NOTE RECORDER (MAX 20s FOR LIVE SYNC)
+        // ==========================================
+        let squadMediaRecorder = null;
+        let squadAudioChunks = [];
+        let squadRecordingInterval = null;
+        let squadRecordingSeconds = 0;
+
+        async function toggleSquadVoiceRecording() {
+            const btn = document.getElementById('squad-voice-btn');
+            const iconEl = document.getElementById('squad-voice-icon');
+            const timerEl = document.getElementById('squad-voice-timer');
+            const sender = document.getElementById('chat-buddy-sender')?.value || '';
+
+            if (!buddyChatMeta[sender]) {
+                showToast('Only the Fab 8 buddies can send voice notes! 🔒', '⚠️');
+                return;
+            }
+
+            if (squadMediaRecorder && squadMediaRecorder.state === 'recording') {
+                squadMediaRecorder.stop();
+                return;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('Microphone is not supported on this browser/device', '⚠️');
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+                    ? 'audio/webm;codecs=opus'
+                    : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+
+                squadAudioChunks = [];
+                squadMediaRecorder = mimeType
+                    ? new MediaRecorder(stream, { mimeType, audioBitsPerSecond: 24000 })
+                    : new MediaRecorder(stream);
+
+                squadRecordingSeconds = 0;
+                if (btn) btn.classList.add('bg-rose-600', 'text-white', 'animate-pulse');
+                if (iconEl) iconEl.textContent = '⏹️';
+                if (timerEl) {
+                    timerEl.textContent = '0:00';
+                    timerEl.classList.remove('hidden');
+                }
+
+                squadRecordingInterval = setInterval(() => {
+                    squadRecordingSeconds++;
+                    if (timerEl) {
+                        const secStr = String(squadRecordingSeconds % 60).padStart(2, '0');
+                        timerEl.textContent = `0:${secStr}`;
+                    }
+                    if (squadRecordingSeconds >= 20 && squadMediaRecorder && squadMediaRecorder.state === 'recording') {
+                        squadMediaRecorder.stop();
+                    }
+                }, 1000);
+
+                squadMediaRecorder.ondataavailable = (ev) => {
+                    if (ev.data && ev.data.size > 0) squadAudioChunks.push(ev.data);
+                };
+
+                squadMediaRecorder.onstop = () => {
+                    clearInterval(squadRecordingInterval);
+                    stream.getTracks().forEach(t => t.stop());
+
+                    const durLabel = `0:${String(Math.max(1, squadRecordingSeconds)).padStart(2, '0')}`;
+                    if (btn) btn.classList.remove('bg-rose-600', 'text-white', 'animate-pulse');
+                    if (iconEl) iconEl.textContent = '🎙️';
+                    if (timerEl) timerEl.classList.add('hidden');
+
+                    const audioBlob = new Blob(squadAudioChunks, { type: squadMediaRecorder.mimeType || 'audio/webm' });
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                        const base64Audio = reader.result;
+                        const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                        squadChatMessages.push({
+                            id: `voice_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                            sender,
+                            text: '🎙️ Voice Note',
+                            audioData: base64Audio,
+                            audioDuration: durLabel,
+                            time: nowStr,
+                            createdAt: Date.now(),
+                            reactions: []
+                        });
+                        persistChatLocally();
+                        renderSquadChat();
+                        publishSquadChatToAllBrokers();
+                        showToast(`${sender} sent a voice note (${durLabel})! 🎙️`, '🥳');
+                    };
+                    reader.readAsDataURL(audioBlob);
+                };
+
+                squadMediaRecorder.start();
+                showToast('Recording voice note... Tap ⏹️ to send!', '🎙️');
+            } catch (err) {
+                showToast('Please allow microphone permission to send voice notes 🎙️', '⚠️');
+            }
         }
 
         const chatBuddySelectEl = document.getElementById('chat-buddy-sender');

@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
@@ -6,8 +6,8 @@
     <title>😍Best buddies forever🥳 | 4th Anniversary Surprise</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Three.js for Real 3D WebGL Characters -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- MQTT over WebSockets for Real-Time Cross-Device Floating Wishes & Global Delete Sync -->
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,7 +70,6 @@
         h1, h2, h3, .font-display {
             font-family: 'Fredoka', sans-serif;
         }
-        /* Animated Vibrant Neon Plasma Gradient */
         @keyframes neonGradientShift {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
@@ -89,7 +88,6 @@
             color: transparent;
             animation: neonGradientShift 5s linear infinite;
         }
-        /* Vibrant Midnight Party Gradient */
         .hero-gradient {
             background:
                 radial-gradient(circle at 12% 18%, rgba(255, 0, 128, 0.36) 0%, transparent 45%),
@@ -97,7 +95,6 @@
                 radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.35) 0%, transparent 52%),
                 linear-gradient(135deg, #050410 0%, #140a36 48%, #071936 100%);
         }
-        /* Floating Ambient Orbs */
         @keyframes orbFloat {
             0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
             33% { transform: translate3d(25px, -20px, 0) scale(1.08); }
@@ -108,7 +105,6 @@
             filter: blur(55px);
             pointer-events: none;
         }
-        /* Floating Animation */
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-12px) rotate(3deg); }
@@ -116,7 +112,6 @@
         .animate-float {
             animation: floatSlow 4.2s ease-in-out infinite;
         }
-        /* Neon Breathing Glow Pulse */
         @keyframes neonPulseGlow {
             0%, 100% { box-shadow: 0 0 18px rgba(236, 72, 153, 0.35), 0 0 36px rgba(139, 92, 246, 0.2); }
             50% { box-shadow: 0 0 28px rgba(56, 189, 248, 0.5), 0 0 52px rgba(236, 72, 153, 0.35); }
@@ -124,12 +119,37 @@
         .neon-pulse-card {
             animation: neonPulseGlow 4s ease-in-out infinite;
         }
-        /* Drifting Floating Wish Bubbles Across Screen */
         @keyframes wishDrift {
             0% { transform: translate3d(0px, 0px, 0) rotate(-1.5deg); }
             33% { transform: translate3d(14px, -16px, 0) rotate(1.5deg); }
             66% { transform: translate3d(-12px, -8px, 0) rotate(-1deg); }
             100% { transform: translate3d(0px, 0px, 0) rotate(-1.5deg); }
+        }
+        @keyframes birthdayCrownFloat {
+            0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); }
+            50% { transform: translateY(-8px) rotate(6deg) scale(1.1); }
+        }
+        @keyframes birthdayRaySpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .bday-crown-anim {
+            animation: birthdayCrownFloat 2.4s ease-in-out infinite;
+        }
+        .bday-halo-spin {
+            animation: birthdayRaySpin 14s linear infinite;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 24s linear infinite;
+        }
+        .animate-marquee-track:hover {
+            animation-play-state: paused;
         }
         .floating-wish-bubble {
             pointer-events: auto;
@@ -142,7 +162,6 @@
             transform: scale(1.06) translateY(-4px);
             z-index: 60;
         }
-        /* 3D Card Flip for The Fab 8 */
         .flip-card {
             perspective: 1000px;
             height: 315px;
@@ -172,77 +191,18 @@
         .flip-card-back {
             transform: rotateY(180deg);
         }
-        /* Selected Avatar Ring for Hug / Handshake */
         .buddy-selected-ring {
             box-shadow: 0 0 0 4px #22d3ee, 0 0 28px rgba(34, 211, 238, 0.85) !important;
             transform: scale(1.08);
-        }
-        /* Realistic 3D-Shaded Full-Body Character Hug & Handshake Animations */
-        @keyframes realBodyHugLeft {
-            0%, 100% { transform: translateX(6px) rotate(0deg) scale(1); }
-            35%, 65% { transform: translateX(44px) rotate(9deg) scale(1.02); }
-        }
-        @keyframes realBodyHugRight {
-            0%, 100% { transform: translateX(-6px) rotate(0deg) scale(1); }
-            35%, 65% { transform: translateX(-44px) rotate(-9deg) scale(1.02); }
-        }
-        @keyframes hugArmWrapLeft {
-            0%, 100% { transform: rotate(18deg) scaleX(0.88); }
-            35%, 65% { transform: rotate(-16deg) scaleX(1.26); }
-        }
-        @keyframes hugArmWrapRight {
-            0%, 100% { transform: rotate(-18deg) scaleX(0.88); }
-            35%, 65% { transform: rotate(16deg) scaleX(1.26); }
-        }
-        @keyframes hugBackPatLeft {
-            0%, 30%, 70%, 100% { transform: translateY(0px); }
-            45% { transform: translateY(-4px); }
-            55% { transform: translateY(3px); }
-        }
-        @keyframes realBodyShakeLeft {
-            0%, 100% { transform: translateX(18px) rotate(2deg); }
-            50% { transform: translateX(22px) rotate(4deg); }
-        }
-        @keyframes realBodyShakeRight {
-            0%, 100% { transform: translateX(-18px) rotate(-2deg); }
-            50% { transform: translateX(-22px) rotate(-4deg); }
-        }
-        @keyframes shakeArmPumpLeft {
-            0%, 100% { transform: rotate(-12deg) translateY(-7px); }
-            50% { transform: rotate(12deg) translateY(7px); }
-        }
-        @keyframes shakeArmPumpRight {
-            0%, 100% { transform: rotate(12deg) translateY(-7px); }
-            50% { transform: rotate(-12deg) translateY(7px); }
-        }
-        @keyframes headNuzzleLeft {
-            0%, 100% { transform: rotate(-2deg) translateY(0px); }
-            45% { transform: rotate(10deg) translateY(3px); }
-        }
-        @keyframes headNuzzleRight {
-            0%, 100% { transform: rotate(2deg) translateY(0px); }
-            45% { transform: rotate(-10deg) translateY(3px); }
         }
         @keyframes floatParticleUp {
             0% { transform: translateY(10px) scale(0.7); opacity: 0; }
             30% { opacity: 1; }
             100% { transform: translateY(-54px) scale(1.28); opacity: 0; }
         }
-        .char-hug-left { animation: realBodyHugLeft 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .char-hug-right { animation: realBodyHugRight 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .arm-hug-left { transform-origin: 76px 30px; animation: hugArmWrapLeft 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .arm-hug-right { transform-origin: 44px 30px; animation: hugArmWrapRight 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .head-nuzzle-left { transform-origin: center bottom; animation: headNuzzleLeft 2.1s ease-in-out infinite; }
-        .head-nuzzle-right { transform-origin: center bottom; animation: headNuzzleRight 2.1s ease-in-out infinite; }
-
-        .char-shake-left { animation: realBodyShakeLeft 0.95s ease-in-out infinite; }
-        .char-shake-right { animation: realBodyShakeRight 0.95s ease-in-out infinite; }
-        .arm-shake-left { transform-origin: 76px 30px; animation: shakeArmPumpLeft 0.72s ease-in-out infinite; }
-        .arm-shake-right { transform-origin: 44px 30px; animation: shakeArmPumpRight 0.72s ease-in-out infinite; }
         .particle-rise-1 { animation: floatParticleUp 1.8s ease-out infinite; }
         .particle-rise-2 { animation: floatParticleUp 1.8s ease-out 0.6s infinite; }
         .particle-rise-3 { animation: floatParticleUp 1.8s ease-out 1.2s infinite; }
-        /* Candle Flame Animation */
         @keyframes flicker {
             0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
             50% { transform: scale(1.15) rotate(3deg); opacity: 0.88; }
@@ -256,7 +216,6 @@
             transform: scale(0);
             transition: all 0.4s ease;
         }
-        /* Dark Glassmorphism Card with Vibrant Neon Border */
         .glass-dark {
             background: rgba(16, 12, 44, 0.82);
             backdrop-filter: blur(16px);
@@ -264,7 +223,6 @@
             border: 1px solid rgba(236, 72, 153, 0.32);
             box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
-        /* Dark Pinboard Texture for WALL OF FAVOURATES */
         .fav-pinboard {
             background-color: #161124;
             background-image:
@@ -277,7 +235,6 @@
             background-position: 0 0, 0 0, 0 0, 9px 9px, 0 0;
             box-shadow: inset 0 6px 28px rgba(0, 0, 0, 0.75), 0 24px 60px rgba(0, 0, 0, 0.65);
         }
-        /* Real Physical Photo Print Stuck on Wall */
         .sticky-polaroid {
             position: relative;
             background: linear-gradient(165deg, #ffffff 0%, #f8f5ef 65%, #efe9de 100%);
@@ -310,7 +267,6 @@
                 0 10px 18px -4px rgba(0, 0, 0, 0.65);
             z-index: 25;
         }
-        /* Glossy Photo Print Sheen */
         .photo-gloss-wrap {
             position: relative;
             overflow: hidden;
@@ -324,7 +280,6 @@
             background: linear-gradient(125deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 38%, transparent 55%);
             pointer-events: none;
         }
-        /* Realistic 3D Paper Pin Piercing Through the Top of the Photo */
         .paper-pin {
             position: absolute;
             top: -11px;
@@ -384,7 +339,6 @@
             background: rgba(15, 23, 42, 0.85);
             box-shadow: 0 0 3px rgba(0, 0, 0, 0.7);
         }
-        /* Memory Match Game Cards */
         .mem-tile {
             perspective: 800px;
             height: 112px;
@@ -419,7 +373,6 @@
             box-shadow: 0 0 22px rgba(52, 211, 153, 0.65);
             border-color: #34d399;
         }
-        /* Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #050410; }
         ::-webkit-scrollbar-thumb {
@@ -451,7 +404,7 @@
                 <span class="text-2xl">🥳</span>
             </a>
             <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
-                <a href="#gopi-birthday" class="text-amber-300 hover:text-amber-200 transition font-bold">🎂 Gopi's B'day</a>
+                <a href="#yuvaraj-birthday" class="text-amber-300 hover:text-amber-200 transition font-bold">🎂 Yuvaraj's B'day</a>
                 <a href="#squad" class="hover:text-pink-400 transition">The Fab 8</a>
                 <a href="#timeline" class="hover:text-cyan-300 transition">4-Year Journey</a>
                 <a href="#wall-of-favourates" class="hover:text-amber-300 transition">Wall of Favourates</a>
@@ -466,30 +419,47 @@
         </div>
     </nav>
 
-    <!-- GOPI BIRTHDAY CELEBRATION RIBBON -->
-    <div class="bg-gradient-to-r from-amber-500/20 via-pink-500/25 to-cyan-500/20 border-b border-amber-400/40 py-2.5 px-4 text-center backdrop-blur-md">
-        <a href="#gopi-birthday" class="inline-flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-extrabold text-amber-200 hover:text-white transition">
-            <span>🎂🥳</span>
-            <span>NOVEMBER BIRTHDAY SPECIAL: Happy Birthday to our Meme Dealer, <span class="text-cyan-300 underline decoration-amber-400">GOPI 😂</span>!</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">Send B'day Wish →</span>
-        </a>
+    <!-- DECEMBER BIRTHDAY CELEBRATION SCROLLING RIBBON (YUVARAJ DEC 7 & ADVANCE WISHES FOR MOHAN DEC 8) -->
+    <div class="bg-gradient-to-r from-orange-500/20 via-pink-500/25 to-emerald-500/20 border-b border-amber-400/40 py-2.5 overflow-hidden backdrop-blur-md">
+        <div class="animate-marquee-track items-center gap-12 text-xs sm:text-sm font-extrabold text-amber-200 whitespace-nowrap">
+            <a href="#yuvaraj-birthday" class="inline-flex items-center gap-2 hover:text-white transition">
+                <span>🎂🥳</span>
+                <span>DECEMBER 7 BIRTHDAY SPECIAL: Happy Birthday to our Food Critic, <span class="text-cyan-300 underline decoration-amber-400">YUVARAJ 🍔</span>!</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">Send B'day Wish →</span>
+            </a>
+            <span class="text-pink-400">✦</span>
+            <a href="#chat-highlights" class="inline-flex items-center gap-2 hover:text-white transition">
+                <span>⏳🎉</span>
+                <span>ADVANCE HAPPY BIRTHDAY TO OUR LATE REPLIER, <span class="text-emerald-300 underline decoration-emerald-400">MOHAN ⏳</span> ON <span class="text-pink-300">8TH DECEMBER</span>!</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-black">Float Adv Wish →</span>
+            </a>
+            <span class="text-pink-400">✦</span>
+            <a href="#yuvaraj-birthday" class="inline-flex items-center gap-2 hover:text-white transition">
+                <span>🎂🥳</span>
+                <span>DECEMBER 7 BIRTHDAY SPECIAL: Happy Birthday to our Food Critic, <span class="text-cyan-300 underline decoration-amber-400">YUVARAJ 🍔</span>!</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">Send B'day Wish →</span>
+            </a>
+            <span class="text-pink-400">✦</span>
+            <a href="#chat-highlights" class="inline-flex items-center gap-2 hover:text-white transition">
+                <span>⏳🎉</span>
+                <span>ADVANCE HAPPY BIRTHDAY TO OUR LATE REPLIER, <span class="text-emerald-300 underline decoration-emerald-400">MOHAN ⏳</span> ON <span class="text-pink-300">8TH DECEMBER</span>!</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-black">Float Adv Wish →</span>
+            </a>
+        </div>
     </div>
 
     <!-- HERO SECTION -->
     <header id="top" class="hero-gradient relative pt-12 pb-20 sm:pt-20 sm:pb-28 px-4 overflow-hidden border-b border-pink-500/25">
-        <!-- Ambient Neon Glow Orbs -->
         <div class="neon-orb absolute -top-16 -left-16 w-72 h-72 rounded-full bg-pink-600/30"></div>
         <div class="neon-orb absolute top-1/3 -right-20 w-80 h-80 rounded-full bg-cyan-500/25" style="animation-delay: 2.5s;"></div>
         <div class="neon-orb absolute -bottom-20 left-1/3 w-72 h-72 rounded-full bg-purple-600/30" style="animation-delay: 5s;"></div>
 
-        <!-- Decorative Floating Emojis -->
         <div class="hidden sm:block absolute top-14 left-10 text-4xl opacity-90 animate-float" style="animation-delay: 0s;">🥳</div>
         <div class="hidden sm:block absolute top-24 right-14 text-4xl opacity-90 animate-float" style="animation-delay: 1.2s;">🎂</div>
         <div class="hidden sm:block absolute bottom-16 left-20 text-3xl opacity-85 animate-float" style="animation-delay: 2s;">💬</div>
         <div class="hidden sm:block absolute bottom-20 right-24 text-4xl opacity-90 animate-float" style="animation-delay: 0.7s;">✨</div>
 
         <div class="max-w-4xl mx-auto text-center relative z-10">
-            <!-- Anniversary Date Pill -->
             <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-pink-400/40 shadow-lg shadow-pink-500/20 mb-6 backdrop-blur-md">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
                 <span class="text-xs sm:text-sm font-bold tracking-wide text-pink-200 uppercase">
@@ -497,7 +467,6 @@
                 </span>
             </div>
 
-            <!-- Group Title -->
             <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-tight mb-5 drop-shadow-[0_0_25px_rgba(236,72,153,0.45)]">
                 😍<span class="neon-text-shimmer">Best buddies forever</span>🥳
             </h1>
@@ -506,7 +475,6 @@
                 Four girls, four boys, one legendary WhatsApp group created on <strong class="text-pink-300">13 November 2022</strong>. Here's to 4 years of non-stop chaos, midnight rants, inside jokes, and unbreakable friendship!
             </p>
 
-            <!-- Live 4-Year Milestone Counter Cards -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto mb-10">
                 <div class="glass-dark neon-pulse-card rounded-2xl p-4">
                     <div class="font-display text-3xl sm:text-4xl font-bold text-pink-400 drop-shadow-[0_0_12px_rgba(244,114,182,0.6)]">4</div>
@@ -526,10 +494,9 @@
                 </div>
             </div>
 
-            <!-- Primary CTA Buttons -->
             <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-                <a href="#gopi-birthday" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/40 hover:scale-105 transition">
-                    🎂 Wish Gopi Happy Birthday!
+                <a href="#yuvaraj-birthday" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/40 hover:scale-105 transition">
+                    🎂 Wish Yuvaraj Happy Birthday!
                 </a>
                 <a href="#squad" class="px-6 py-3.5 rounded-full neon-animated-bg text-white font-bold text-sm sm:text-base shadow-lg shadow-pink-500/40 hover:scale-105 transition">
                     Meet The Fab 8 👇
@@ -541,19 +508,19 @@
         </div>
     </header>
 
-    <!-- SPECIAL BIRTHDAY SPOTLIGHT: HAPPY BIRTHDAY GOPI -->
-    <section id="gopi-birthday" class="pt-14 pb-6 px-4 max-w-5xl mx-auto">
+    <!-- SPECIAL BIRTHDAY SPOTLIGHT: HAPPY BIRTHDAY YUVARAJ (DECEMBER 7TH) -->
+    <section id="yuvaraj-birthday" class="pt-14 pb-6 px-4 max-w-5xl mx-auto">
         <div class="relative rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-[#1d1447] via-[#2a1354] to-[#0f294a] border-2 border-amber-400/60 shadow-[0_0_45px_rgba(251,191,36,0.3)] overflow-hidden">
             <div class="flex flex-col md:flex-row items-center gap-7">
-                <!-- Gopi Birthday Avatar -->
+                <!-- Yuvaraj Birthday Avatar -->
                 <div class="relative shrink-0 text-center">
                     <div class="absolute -top-5 left-1/2 -translate-x-1/2 text-3xl animate-bounce">👑</div>
-                    <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 bg-gradient-to-tr from-amber-400 via-pink-500 to-cyan-400 shadow-2xl mx-auto">
-                        <img src="./fab8/gopi.jpeg" alt="Birthday Boy Gopi" onerror="window.handleProfileImgFallback(this, 'Gopi', '😂')" class="w-full h-full object-cover rounded-full bg-[#120f2d]">
-                        <div class="hidden w-full h-full rounded-full bg-[#120f2d] items-center justify-center text-5xl">😂</div>
+                    <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 bg-gradient-to-tr from-amber-400 via-orange-500 to-pink-500 shadow-2xl mx-auto">
+                        <img src="./fab8/yuvaraj.jpeg" alt="Birthday Boy Yuvaraj" onerror="window.handleProfileImgFallback(this, 'Yuvaraj', '🍔')" class="w-full h-full object-cover rounded-full bg-[#120f2d]">
+                        <div class="hidden w-full h-full rounded-full bg-[#120f2d] items-center justify-center text-5xl">🍔</div>
                     </div>
                     <span class="inline-block mt-3 px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider shadow">
-                        🎂 November Birthday King
+                        🎂 December 7 Birthday King
                     </span>
                 </div>
 
@@ -563,16 +530,16 @@
                         🥳 Special Squad Celebration
                     </span>
                     <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">
-                        Happy Birthday, <span class="text-amber-300">Gopi 😂🎂</span>!
+                        Happy Birthday, <span class="text-amber-300">Yuvaraj 🍔🎂</span>!
                     </h2>
                     <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-5">
-                        To our legendary <strong>Meme Dealer</strong> who always has the fastest sticker and best laughs in <strong>😍Best buddies forever🥳</strong> — wishing you a blockbuster year ahead filled with happiness, success, and unlimited treats for the Fab 8! 🎉
+                        To our legendary <strong>Food Critic</strong> who knows every great food spot and keeps the best vibes rolling in <strong>😍Best buddies forever🥳</strong> — wishing you a blockbuster birthday on <strong>7th December</strong> and a year ahead filled with epic feasts, success, and happiness with the Fab 8! 🎉
                     </p>
 
                     <div class="flex flex-col sm:flex-row gap-2.5">
-                        <input type="text" id="gopi-bday-sender" placeholder="Your Name (e.g. Gowri / Sai / Mohan)" class="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
-                        <input type="text" id="gopi-bday-msg" value="Happy Birthday Gopi bhai! 😂🎂 Keep the memes & good vibes rolling forever! 🥳" class="flex-1 px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
-                        <button type="button" onclick="sendGopiBirthdayWish()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-pink-500 hover:opacity-95 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg whitespace-nowrap cursor-pointer">
+                        <input type="text" id="yuvaraj-bday-sender" placeholder="Your Name (e.g. Gowri / Sai / Mohan)" class="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <input type="text" id="yuvaraj-bday-msg" value="Happy Birthday Yuvaraj bhai! 🍔🎂 Wishing our Food Critic an epic December 7th & a year full of treats! 🥳" class="flex-1 px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <button type="button" onclick="sendYuvarajBirthdayWish()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-pink-500 hover:opacity-95 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg whitespace-nowrap cursor-pointer">
                             🎂 Blast B'day Wish!
                         </button>
                     </div>
@@ -581,7 +548,7 @@
         </div>
     </section>
 
-    <!-- SECTION 1: THE FAB 8 (WITH AVATAR HUG & HANDSHAKE INTERACTION) -->
+    <!-- SECTION 1: THE FAB 8 -->
     <section id="squad" class="py-16 sm:py-24 px-4 max-w-6xl mx-auto">
         <div class="text-center mb-8">
             <span class="inline-block px-3.5 py-1 rounded-full bg-pink-500/15 border border-pink-400/40 text-pink-300 text-xs font-bold uppercase tracking-wider mb-3">
@@ -593,7 +560,6 @@
             </p>
         </div>
 
-        <!-- Avatar Hug & Handshake Interactive Status Bar -->
         <div id="buddy-connect-bar" class="max-w-2xl mx-auto mb-8 p-4 rounded-2xl glass-dark border-cyan-400/40 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 text-xs sm:text-sm">
                 <span class="text-xl">🤗🤝</span>
@@ -606,7 +572,6 @@
             </button>
         </div>
 
-        <!-- Filter Controls -->
         <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8">
             <button onclick="filterSquad('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold neon-animated-bg text-white shadow-md transition cursor-pointer">
                 All 8 Buddies
@@ -619,9 +584,8 @@
             </button>
         </div>
 
-        <!-- 8 Buddy Cards Grid -->
         <div id="squad-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <!-- 1. Gowri (Girl) -->
+            <!-- 1. Gowri -->
             <div class="flip-card cursor-pointer" data-gender="girl" onclick="this.classList.toggle('flipped')">
                 <div class="flip-card-inner">
                     <div class="flip-card-front glass-dark border-pink-500/35 p-5 flex flex-col justify-between shadow-xl">
@@ -630,7 +594,7 @@
                             <button type="button" onclick="event.stopPropagation(); selectBuddyForAction('Gowri')" class="px-2.5 py-1 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-[11px] font-bold text-cyan-200 transition cursor-pointer">🤝 Connect</button>
                         </div>
                         <div class="my-auto text-center">
-                            <div id="avatar-ring-Gowri" onclick="event.stopPropagation(); selectBuddyForAction('Gowri')" title="Tap Gowri's avatar for Hug or Handshake!" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-pink-500 to-rose-600 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
+                            <div id="avatar-ring-Gowri" onclick="event.stopPropagation(); selectBuddyForAction('Gowri')" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-pink-500 to-rose-600 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
                                 <img src="./fab8/gowri.jpeg" alt="Gowri" onerror="window.handleProfileImgFallback(this, 'Gowri', '🌪️')" class="w-full h-full object-cover rounded-full bg-[#120f2d]">
                                 <div class="hidden w-full h-full rounded-full bg-[#120f2d] items-center justify-center text-4xl">🌪️</div>
                                 <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#0d0b24] border border-white/20 flex items-center justify-center text-base shadow">🌪️</span>
@@ -654,7 +618,7 @@
                 </div>
             </div>
 
-            <!-- 2. Sai (Boy) -->
+            <!-- 2. Sai -->
             <div class="flip-card cursor-pointer" data-gender="boy" onclick="this.classList.toggle('flipped')">
                 <div class="flip-card-inner">
                     <div class="flip-card-front glass-dark border-sky-500/35 p-5 flex flex-col justify-between shadow-xl">
@@ -663,7 +627,7 @@
                             <button type="button" onclick="event.stopPropagation(); selectBuddyForAction('Sai')" class="px-2.5 py-1 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-[11px] font-bold text-cyan-200 transition cursor-pointer">🤝 Connect</button>
                         </div>
                         <div class="my-auto text-center">
-                            <div id="avatar-ring-Sai" onclick="event.stopPropagation(); selectBuddyForAction('Sai')" title="Tap Sai's avatar for Hug or Handshake!" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-blue-500 to-indigo-600 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
+                            <div id="avatar-ring-Sai" onclick="event.stopPropagation(); selectBuddyForAction('Sai')" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-blue-500 to-indigo-600 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
                                 <img src="./fab8/sai.jpeg" alt="Sai" onerror="window.handleProfileImgFallback(this, 'Sai', '🗺️')" class="w-full h-full object-cover rounded-full bg-[#120f2d]">
                                 <div class="hidden w-full h-full rounded-full bg-[#120f2d] items-center justify-center text-4xl">🗺️</div>
                                 <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#0d0b24] border border-white/20 flex items-center justify-center text-base shadow">🗺️</span>
@@ -687,7 +651,7 @@
                 </div>
             </div>
 
-            <!-- 3. Shashi (Girl) -->
+            <!-- 3. Shashi -->
             <div class="flip-card cursor-pointer" data-gender="girl" onclick="this.classList.toggle('flipped')">
                 <div class="flip-card-inner">
                     <div class="flip-card-front glass-dark border-pink-500/35 p-5 flex flex-col justify-between shadow-xl">
@@ -696,7 +660,7 @@
                             <button type="button" onclick="event.stopPropagation(); selectBuddyForAction('Shashi')" class="px-2.5 py-1 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-[11px] font-bold text-cyan-200 transition cursor-pointer">🤝 Connect</button>
                         </div>
                         <div class="my-auto text-center">
-                            <div id="avatar-ring-Shashi" onclick="event.stopPropagation(); selectBuddyForAction('Shashi')" title="Tap Shashi's avatar for Hug or Handshake!" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-purple-500 to-fuchsia-600 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
+                            <div id="avatar-ring-Shashi" onclick="event.stopPropagation(); selectBuddyForAction('Shashi')" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-purple-500 to-fuchsia-600 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
                                 <img src="./fab8/sashi.jpeg" alt="Shashi" onerror="window.handleProfileImgFallback(this, 'Shashi', '🎙️')" class="w-full h-full object-cover rounded-full bg-[#120f2d]">
                                 <div class="hidden w-full h-full rounded-full bg-[#120f2d] items-center justify-center text-4xl">🎙️</div>
                                 <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#0d0b24] border border-white/20 flex items-center justify-center text-base shadow">🎙️</span>
@@ -720,40 +684,40 @@
                 </div>
             </div>
 
-            <!-- 4. Gopi (Boy) -->
+            <!-- 4. Gopi -->
             <div class="flip-card cursor-pointer" data-gender="boy" onclick="this.classList.toggle('flipped')">
                 <div class="flip-card-inner">
-                    <div class="flip-card-front glass-dark border-amber-400/70 p-5 flex flex-col justify-between shadow-xl ring-2 ring-amber-400/40">
+                    <div class="flip-card-front glass-dark border-sky-500/35 p-5 flex flex-col justify-between shadow-xl">
                         <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold bg-amber-400 text-slate-950 border-amber-300">🎂 B'day Boy</span>
+                            <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold bg-sky-500/20 text-sky-300 border-sky-400/30">👦 Boy</span>
                             <button type="button" onclick="event.stopPropagation(); selectBuddyForAction('Gopi')" class="px-2.5 py-1 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-[11px] font-bold text-cyan-200 transition cursor-pointer">🤝 Connect</button>
                         </div>
                         <div class="my-auto text-center">
-                            <div id="avatar-ring-Gopi" onclick="event.stopPropagation(); selectBuddyForAction('Gopi')" title="Tap Gopi's avatar for Hug or Handshake!" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-amber-400 via-pink-500 to-cyan-500 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
+                            <div id="avatar-ring-Gopi" onclick="event.stopPropagation(); selectBuddyForAction('Gopi')" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-cyan-400 to-blue-600 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
                                 <img src="./fab8/gopi.jpeg" alt="Gopi" onerror="window.handleProfileImgFallback(this, 'Gopi', '😂')" class="w-full h-full object-cover rounded-full bg-[#120f2d]">
                                 <div class="hidden w-full h-full rounded-full bg-[#120f2d] items-center justify-center text-4xl">😂</div>
-                                <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#0d0b24] border border-white/20 flex items-center justify-center text-base shadow">🎂</span>
+                                <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#0d0b24] border border-white/20 flex items-center justify-center text-base shadow">😂</span>
                             </div>
-                            <h3 class="font-display text-2xl font-bold text-white">Gopi 🥳</h3>
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mt-1">Meme dealer • B'day King</p>
+                            <h3 class="font-display text-2xl font-bold text-white">Gopi</h3>
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mt-1">Meme dealer</p>
                         </div>
-                        <div class="text-center text-[11px] text-amber-200">Tap photo to Hug/Handshake • Card to flip ↻</div>
+                        <div class="text-center text-[11px] text-slate-400">Tap photo to Hug/Handshake • Card to flip ↻</div>
                     </div>
-                    <div class="flip-card-back bg-gradient-to-br from-amber-500 via-pink-600 to-blue-600 p-6 flex flex-col justify-between text-white shadow-2xl">
+                    <div class="flip-card-back bg-gradient-to-br from-cyan-500 to-blue-600 p-6 flex flex-col justify-between text-white shadow-2xl">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">🎂 Happy B'day Gopi!</span>
+                            <span class="text-xs font-extrabold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">Meme dealer</span>
                             <span class="text-2xl">😂</span>
                         </div>
                         <div class="my-auto">
                             <h4 class="font-display text-2xl font-bold mb-2">Gopi</h4>
-                            <p class="text-sm leading-relaxed text-white/95 font-medium">"Our November Birthday Legend & Meme Dealer — has a reaction sticker ready in milliseconds!"</p>
+                            <p class="text-sm leading-relaxed text-white/95 font-medium">"Our official Meme Dealer — always has a reaction sticker ready in milliseconds!"</p>
                         </div>
                         <p class="text-[11px] font-bold text-white/80 text-right">Tap again to flip back ↺</p>
                     </div>
                 </div>
             </div>
 
-            <!-- 5. Alisha (Girl) -->
+            <!-- 5. Alisha -->
             <div class="flip-card cursor-pointer" data-gender="girl" onclick="this.classList.toggle('flipped')">
                 <div class="flip-card-inner">
                     <div class="flip-card-front glass-dark border-pink-500/35 p-5 flex flex-col justify-between shadow-xl">
@@ -762,7 +726,7 @@
                             <button type="button" onclick="event.stopPropagation(); selectBuddyForAction('Alisha')" class="px-2.5 py-1 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-[11px] font-bold text-cyan-200 transition cursor-pointer">🤝 Connect</button>
                         </div>
                         <div class="my-auto text-center">
-                            <div id="avatar-ring-Alisha" onclick="event.stopPropagation(); selectBuddyForAction('Alisha')" title="Tap Alisha's avatar for Hug or Handshake!" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-amber-400 to-pink-500 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
+                            <div id="avatar-ring-Alisha" onclick="event.stopPropagation(); selectBuddyForAction('Alisha')" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-amber-400 to-pink-500 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
                                 <img src="./fab8/alisha.jpeg" alt="Alisha" onerror="window.handleProfileImgFallback(this, 'Alisha', '🔥')" class="w-full h-full object-cover rounded-full bg-[#120f2d]">
                                 <div class="hidden w-full h-full rounded-full bg-[#120f2d] items-center justify-center text-4xl">🔥</div>
                                 <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#0d0b24] border border-white/20 flex items-center justify-center text-base shadow">🔥</span>
@@ -786,7 +750,7 @@
                 </div>
             </div>
 
-            <!-- 6. Mohan (Boy) -->
+            <!-- 6. Mohan -->
             <div class="flip-card cursor-pointer" data-gender="boy" onclick="this.classList.toggle('flipped')">
                 <div class="flip-card-inner">
                     <div class="flip-card-front glass-dark border-sky-500/35 p-5 flex flex-col justify-between shadow-xl">
@@ -795,7 +759,7 @@
                             <button type="button" onclick="event.stopPropagation(); selectBuddyForAction('Mohan')" class="px-2.5 py-1 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-[11px] font-bold text-cyan-200 transition cursor-pointer">🤝 Connect</button>
                         </div>
                         <div class="my-auto text-center">
-                            <div id="avatar-ring-Mohan" onclick="event.stopPropagation(); selectBuddyForAction('Mohan')" title="Tap Mohan's avatar for Hug or Handshake!" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-emerald-500 to-teal-600 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
+                            <div id="avatar-ring-Mohan" onclick="event.stopPropagation(); selectBuddyForAction('Mohan')" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-emerald-500 to-teal-600 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
                                 <img src="./fab8/mohan.jpeg" alt="Mohan" onerror="window.handleProfileImgFallback(this, 'Mohan', '⏳')" class="w-full h-full object-cover rounded-full bg-[#120f2d]">
                                 <div class="hidden w-full h-full rounded-full bg-[#120f2d] items-center justify-center text-4xl">⏳</div>
                                 <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#0d0b24] border border-white/20 flex items-center justify-center text-base shadow">⏳</span>
@@ -819,7 +783,7 @@
                 </div>
             </div>
 
-            <!-- 7. Minni (Girl) -->
+            <!-- 7. Minni -->
             <div class="flip-card cursor-pointer" data-gender="girl" onclick="this.classList.toggle('flipped')">
                 <div class="flip-card-inner">
                     <div class="flip-card-front glass-dark border-pink-500/35 p-5 flex flex-col justify-between shadow-xl">
@@ -828,7 +792,7 @@
                             <button type="button" onclick="event.stopPropagation(); selectBuddyForAction('Minni')" class="px-2.5 py-1 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-[11px] font-bold text-cyan-200 transition cursor-pointer">🤝 Connect</button>
                         </div>
                         <div class="my-auto text-center">
-                            <div id="avatar-ring-Minni" onclick="event.stopPropagation(); selectBuddyForAction('Minni')" title="Tap Minni's avatar for Hug or Handshake!" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-violet-500 to-purple-700 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
+                            <div id="avatar-ring-Minni" onclick="event.stopPropagation(); selectBuddyForAction('Minni')" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-violet-500 to-purple-700 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
                                 <img src="./fab8/minni.jpeg" alt="Minni" onerror="window.handleProfileImgFallback(this, 'Minni', '🌙')" class="w-full h-full object-cover rounded-full bg-[#120f2d]">
                                 <div class="hidden w-full h-full rounded-full bg-[#120f2d] items-center justify-center text-4xl">🌙</div>
                                 <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#0d0b24] border border-white/20 flex items-center justify-center text-base shadow">🌙</span>
@@ -852,33 +816,33 @@
                 </div>
             </div>
 
-            <!-- 8. Yuvaraj (Boy) -->
+            <!-- 8. Yuvaraj (December 7th Birthday Boy Highlight) -->
             <div class="flip-card cursor-pointer" data-gender="boy" onclick="this.classList.toggle('flipped')">
                 <div class="flip-card-inner">
-                    <div class="flip-card-front glass-dark border-sky-500/35 p-5 flex flex-col justify-between shadow-xl">
+                    <div class="flip-card-front glass-dark border-amber-400/70 p-5 flex flex-col justify-between shadow-xl ring-2 ring-amber-400/40">
                         <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold bg-sky-500/20 text-sky-300 border-sky-400/30">👦 Boy</span>
+                            <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold bg-amber-400 text-slate-950 border-amber-300">🎂 B'day Boy</span>
                             <button type="button" onclick="event.stopPropagation(); selectBuddyForAction('Yuvaraj')" class="px-2.5 py-1 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-[11px] font-bold text-cyan-200 transition cursor-pointer">🤝 Connect</button>
                         </div>
                         <div class="my-auto text-center">
-                            <div id="avatar-ring-Yuvaraj" onclick="event.stopPropagation(); selectBuddyForAction('Yuvaraj')" title="Tap Yuvaraj's avatar for Hug or Handshake!" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-orange-500 to-red-600 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
+                            <div id="avatar-ring-Yuvaraj" onclick="event.stopPropagation(); selectBuddyForAction('Yuvaraj')" class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-amber-400 via-orange-500 to-pink-500 shadow-lg mb-3 relative cursor-pointer hover:scale-105 transition">
                                 <img src="./fab8/yuvaraj.jpeg" alt="Yuvaraj" onerror="window.handleProfileImgFallback(this, 'Yuvaraj', '🍔')" class="w-full h-full object-cover rounded-full bg-[#120f2d]">
                                 <div class="hidden w-full h-full rounded-full bg-[#120f2d] items-center justify-center text-4xl">🍔</div>
-                                <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#0d0b24] border border-white/20 flex items-center justify-center text-base shadow">🍔</span>
+                                <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#0d0b24] border border-white/20 flex items-center justify-center text-base shadow">🎂</span>
                             </div>
-                            <h3 class="font-display text-2xl font-bold text-white">Yuvaraj</h3>
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mt-1">Food critic</p>
+                            <h3 class="font-display text-2xl font-bold text-white">Yuvaraj 🥳</h3>
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mt-1">Food critic • Dec 7 King</p>
                         </div>
-                        <div class="text-center text-[11px] text-slate-400">Tap photo to Hug/Handshake • Card to flip ↻</div>
+                        <div class="text-center text-[11px] text-amber-200">Tap photo to Hug/Handshake • Card to flip ↻</div>
                     </div>
-                    <div class="flip-card-back bg-gradient-to-br from-orange-500 to-red-600 p-6 flex flex-col justify-between text-white shadow-2xl">
+                    <div class="flip-card-back bg-gradient-to-br from-amber-500 via-orange-500 to-red-600 p-6 flex flex-col justify-between text-white shadow-2xl">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">Food critic</span>
+                            <span class="text-xs font-extrabold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">🎂 Happy B'day Yuvaraj!</span>
                             <span class="text-2xl">🍔</span>
                         </div>
                         <div class="my-auto">
                             <h4 class="font-display text-2xl font-bold mb-2">Yuvaraj</h4>
-                            <p class="text-sm leading-relaxed text-white/95 font-medium">"Knows every food spot in town and judges every hangout by the menu."</p>
+                            <p class="text-sm leading-relaxed text-white/95 font-medium">"Our December 7th Birthday King & Food Critic — knows every food spot in town and judges every hangout by the menu!"</p>
                         </div>
                         <p class="text-[11px] font-bold text-white/80 text-right">Tap again to flip back ↺</p>
                     </div>
@@ -964,7 +928,7 @@
         </div>
     </section>
 
-    <!-- SECTION 2B: STATIC WALL OF FAVOURATES (8 DIRECT HTML <img> TAGS IN 16:9 WITH 3D PAPER PINS) -->
+    <!-- SECTION 2B: STATIC WALL OF FAVOURATES -->
     <section id="wall-of-favourates" class="py-16 sm:py-24 px-4 max-w-6xl mx-auto">
         <div class="text-center mb-10">
             <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
@@ -978,7 +942,6 @@
 
         <div class="fav-pinboard rounded-3xl border-4 border-[#2b2142] p-6 sm:p-11 relative">
             <div id="fav-wall-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 pt-4 isolate">
-                <!-- Slot 1: Gowri -->
                 <div class="sticky-polaroid" style="transform: rotate(-2.4deg);">
                     <div class="paper-pin" style="--pin-color: #f43f5e; --pin-dark: #881337;" aria-hidden="true">
                         <div class="paper-pin-top"></div><div class="paper-pin-neck"></div><div class="paper-pin-base"></div><div class="paper-pin-needle"></div><div class="paper-pin-hole"></div>
@@ -991,7 +954,6 @@
                     </div>
                 </div>
 
-                <!-- Slot 2: Sai -->
                 <div class="sticky-polaroid" style="transform: rotate(2.1deg);">
                     <div class="paper-pin" style="--pin-color: #0284c7; --pin-dark: #075985;" aria-hidden="true">
                         <div class="paper-pin-top"></div><div class="paper-pin-neck"></div><div class="paper-pin-base"></div><div class="paper-pin-needle"></div><div class="paper-pin-hole"></div>
@@ -1004,7 +966,6 @@
                     </div>
                 </div>
 
-                <!-- Slot 3: Shashi -->
                 <div class="sticky-polaroid" style="transform: rotate(-1.7deg);">
                     <div class="paper-pin" style="--pin-color: #9333ea; --pin-dark: #581c87;" aria-hidden="true">
                         <div class="paper-pin-top"></div><div class="paper-pin-neck"></div><div class="paper-pin-base"></div><div class="paper-pin-needle"></div><div class="paper-pin-hole"></div>
@@ -1017,7 +978,6 @@
                     </div>
                 </div>
 
-                <!-- Slot 4: Gopi -->
                 <div class="sticky-polaroid" style="transform: rotate(2.5deg);">
                     <div class="paper-pin" style="--pin-color: #f59e0b; --pin-dark: #92400e;" aria-hidden="true">
                         <div class="paper-pin-top"></div><div class="paper-pin-neck"></div><div class="paper-pin-base"></div><div class="paper-pin-needle"></div><div class="paper-pin-hole"></div>
@@ -1030,20 +990,18 @@
                     </div>
                 </div>
 
-                <!-- Slot 5: Alisha -->
                 <div class="sticky-polaroid" style="transform: rotate(1.5deg);">
                     <div class="paper-pin" style="--pin-color: #e11d48; --pin-dark: #881337;" aria-hidden="true">
                         <div class="paper-pin-top"></div><div class="paper-pin-neck"></div><div class="paper-pin-base"></div><div class="paper-pin-needle"></div><div class="paper-pin-hole"></div>
                     </div>
                     <div class="photo-gloss-wrap aspect-video w-full bg-slate-900">
-                        <img src="walloffev/alisha,sfav.jpeg" alt="Fav of Alisha" onerror="window.handleFavWallImgFallback(this, 'alisha', 'Alisha')" class="w-full h-full object-cover">
+                        <img src="./walloffev/alisha.sfev.jpeg" alt="Fav of Alisha" onerror="window.handleFavWallImgFallback(this, 'alisha', 'Alisha')" class="w-full h-full object-cover">
                     </div>
                     <div class="mt-3 text-center">
                         <p class="font-display text-sm sm:text-base font-bold text-slate-800 tracking-wide">❤️ Fav of Alisha 🔥</p>
                     </div>
                 </div>
 
-                <!-- Slot 6: Mohan -->
                 <div class="sticky-polaroid" style="transform: rotate(-2.3deg);">
                     <div class="paper-pin" style="--pin-color: #10b981; --pin-dark: #065f46;" aria-hidden="true">
                         <div class="paper-pin-top"></div><div class="paper-pin-neck"></div><div class="paper-pin-base"></div><div class="paper-pin-needle"></div><div class="paper-pin-hole"></div>
@@ -1056,7 +1014,6 @@
                     </div>
                 </div>
 
-                <!-- Slot 7: Minni -->
                 <div class="sticky-polaroid" style="transform: rotate(1.9deg);">
                     <div class="paper-pin" style="--pin-color: #6366f1; --pin-dark: #312e81;" aria-hidden="true">
                         <div class="paper-pin-top"></div><div class="paper-pin-neck"></div><div class="paper-pin-base"></div><div class="paper-pin-needle"></div><div class="paper-pin-hole"></div>
@@ -1069,7 +1026,6 @@
                     </div>
                 </div>
 
-                <!-- Slot 8: Yuvaraj -->
                 <div class="sticky-polaroid" style="transform: rotate(-1.8deg);">
                     <div class="paper-pin" style="--pin-color: #ea580c; --pin-dark: #7c2d12;" aria-hidden="true">
                         <div class="paper-pin-top"></div><div class="paper-pin-neck"></div><div class="paper-pin-base"></div><div class="paper-pin-needle"></div><div class="paper-pin-hole"></div>
@@ -1088,7 +1044,6 @@
     <!-- SECTION 3: WHATSAPP CHAT SNAPSHOT & FLOATING ANNIVERSARY WISHES -->
     <section id="chat-highlights" class="py-16 sm:py-24 px-4 max-w-6xl mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-            <!-- Left: Authentic WhatsApp Group Chat Snapshot -->
             <div>
                 <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
                     💬 Real Group Vibes
@@ -1098,7 +1053,6 @@
                     From homemade bread omelet flexes to 7:41 AM anniversary wishes — pure legendary group energy!
                 </p>
 
-                <!-- Real WhatsApp Screenshot Card + Swap Button -->
                 <div class="rounded-3xl overflow-hidden shadow-2xl border border-emerald-500/30 bg-[#111b21] mb-6">
                     <div class="bg-[#202c33] text-white px-4 py-3 flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
@@ -1121,7 +1075,6 @@
                     </div>
                 </div>
 
-                <!-- Interactive WhatsApp Dark Chat Recreation -->
                 <div class="rounded-3xl overflow-hidden shadow-2xl border border-emerald-500/25 bg-[#0b141a]">
                     <div class="bg-[#202c33] text-white px-5 py-3 flex items-center gap-3">
                         <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-pink-500 to-amber-400 flex items-center justify-center text-base font-bold">😍</div>
@@ -1167,35 +1120,39 @@
                 </div>
             </div>
 
-            <!-- Right: Interactive Floating Anniversary Wish Wall (Shared Across Buddies & Refresh-Safe) -->
+            <!-- Right: Interactive Floating Anniversary Wish Wall (Synced Across All Devices + Global Delete) -->
             <div>
                 <div class="flex flex-wrap items-center gap-2 mb-3">
                     <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
                         🎈 Live Floating Wishes
                     </span>
                     <span id="cloud-sync-pill" class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
-                        🟢 Live Squad Sync
+                        🟢 Connecting Live Squad Sync...
                     </span>
+                    <button type="button" onclick="forceManualCloudSync()" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition cursor-pointer" title="Sync Now">
+                        🔄 Sync
+                    </button>
+                    <button type="button" onclick="copySquadSyncLink()" class="px-2.5 py-1 rounded-full bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/40 text-pink-200 text-[11px] font-bold transition cursor-pointer" title="Copy Live Link with All Wishes">
+                        🔗 Copy Sync Link
+                    </button>
                 </div>
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">Sign the Anniversary Wall ✍️</h2>
                 <p class="text-slate-300 text-sm sm:text-base mb-6">
-                    When any of the 8 buddies writes a wish here, it stays saved across refreshes and <strong>floats across the website for all buddies</strong>, emails a card to <strong class="text-pink-300">mk9860490@gmail.com</strong>, and creates a shareable WhatsApp card!
+                    When any of the 8 buddies writes a wish here, it floats across <strong class="text-pink-300">all buddies' mobiles & browsers</strong>, syncs deletions globally, emails <strong class="text-pink-300">mk9860490@gmail.com</strong>, and creates a shareable WhatsApp card!
                 </p>
 
-                <!-- Wish Form -->
                 <form id="wish-form" class="bg-gradient-to-br from-[#1d1447] via-[#2b1354] to-[#19163d] text-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-pink-500/35 mb-6">
                     <h3 class="font-display text-xl font-bold mb-1">🎈 Launch Your Floating Wish</h3>
                     <p class="text-xs text-slate-300 mb-4">Your wish will stay floating for everyone in the squad!</p>
                     <div class="space-y-3">
                         <input type="text" id="wish-name" placeholder="Your Name (e.g. Gowri / Sai / Shashi)" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">
-                        <textarea id="wish-text" rows="3" placeholder="Write your 4th anniversary wish for the squad..." required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
+                        <textarea id="wish-text" rows="3" placeholder="Write your 4th anniversary or Yuvaraj birthday wish for the squad..." required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
                         <button type="submit" id="wish-submit-btn" class="w-full py-3.5 rounded-xl neon-animated-bg text-white font-extrabold text-sm shadow-lg shadow-pink-500/30 hover:opacity-95 transition cursor-pointer">
                             🎈 Float Wish on Site, Email & Share Card
                         </button>
                     </div>
                 </form>
 
-                <!-- Status Banner & Pinned Wishes List -->
                 <div class="glass-dark rounded-3xl p-5 shadow-xl">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-xs font-extrabold uppercase tracking-wider text-pink-300">✨ Squad Floating Wishes Status</span>
@@ -1211,7 +1168,7 @@
         </div>
     </section>
 
-    <!-- SECTION 4: INTERACTIVE PARTY ZONE (CAKE, SUPERLATIVE WHEEL & GAMES) -->
+    <!-- SECTION 4: INTERACTIVE PARTY ZONE -->
     <section id="party-zone" class="py-16 sm:py-24 px-4 bg-[#0b0921] border-t border-purple-500/20">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-12">
@@ -1224,7 +1181,6 @@
                 </p>
             </div>
 
-            <!-- Top Row: Virtual Cake & Superlative Spinner -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Virtual 4th Anniversary Cake -->
                 <div class="glass-dark rounded-3xl p-8 text-center shadow-2xl flex flex-col items-center justify-between">
@@ -1314,10 +1270,8 @@
                     </button>
                 </div>
 
-                <!-- 8-Buddy Circular Arena -->
                 <div id="hot-potato-ring" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6"></div>
 
-                <!-- Power-Up & Pass Controls -->
                 <div class="bg-[#120d2e] border border-purple-500/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div class="text-center sm:text-left">
                         <div id="bomb-status-title" class="font-display text-lg sm:text-xl font-bold text-amber-300">Ready to Pass!</div>
@@ -1329,6 +1283,9 @@
                         </button>
                         <button id="bomb-reverse-btn" onclick="reverseBombDirection()" disabled class="px-4 py-2.5 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/40 disabled:opacity-40 text-cyan-200 border border-cyan-400/40 font-bold text-xs transition cursor-pointer">
                             🔄 Reverse
+                        </button>
+                        <button id="bomb-new-dare-btn" onclick="rerollBombDare()" class="hidden px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs transition cursor-pointer">
+                            🎲 New Dare
                         </button>
                         <button id="bomb-share-btn" onclick="shareBombLoserCard()" class="hidden px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs transition cursor-pointer">
                             📤 Share Dare Card
@@ -1397,7 +1354,6 @@
                     </div>
                 </div>
 
-                <!-- Score & Timer Bar -->
                 <div class="grid grid-cols-3 gap-3 mb-4 text-center">
                     <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
                         <div class="text-[11px] text-slate-400 font-bold uppercase">Score</div>
@@ -1413,14 +1369,11 @@
                     </div>
                 </div>
 
-                <!-- Interactive Arcade Arena -->
                 <div id="arcade-arena" class="relative w-full h-72 sm:h-80 rounded-2xl bg-gradient-to-b from-[#0a0720] to-[#1a1045] border-2 border-purple-500/40 overflow-hidden select-none touch-none cursor-ew-resize">
                     <div id="arcade-items-layer" class="absolute inset-0"></div>
-                    <!-- Player Basket -->
                     <div id="arcade-player" style="left: 50%;" class="absolute bottom-3 -translate-x-1/2 px-4 py-2 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 border-2 border-white text-white font-display font-bold text-xs sm:text-sm shadow-lg whitespace-nowrap">
                         Gowri 🌪️
                     </div>
-                    <!-- Overlay Message -->
                     <div id="arcade-overlay" class="absolute inset-0 bg-[#070614]/80 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center">
                         <div class="text-4xl mb-2">🍳🎂😂</div>
                         <div id="arcade-overlay-title" class="font-display text-xl sm:text-2xl font-bold text-white mb-1">Ready for Squad Sticker Blitz?</div>
@@ -1469,20 +1422,16 @@
                 True brotherly bond! Giving each other a legendary 4th Anniversary hug!
             </p>
 
-            <!-- Realistic 3D-Shaded Full-Body Character Stage -->
             <div class="relative rounded-2xl bg-[radial-gradient(circle_at_50%_20%,rgba(236,72,153,0.22),rgba(10,7,30,0.96)_72%)] border border-white/15 pt-6 pb-4 px-3 my-4 overflow-hidden shadow-inner">
-                <!-- Overhead Studio Rim Lights -->
                 <div class="pointer-events-none absolute -top-10 left-1/4 w-44 h-44 rounded-full bg-cyan-400/20 blur-2xl"></div>
                 <div class="pointer-events-none absolute -top-10 right-1/4 w-44 h-44 rounded-full bg-pink-500/25 blur-2xl"></div>
 
-                <!-- Rising Hearts / Sparkles Particles -->
                 <div class="pointer-events-none absolute inset-x-0 top-5 flex justify-center gap-8 text-2xl z-30">
                     <span id="stage-particle-1" class="particle-rise-1">💖</span>
                     <span id="stage-particle-2" class="particle-rise-2">✨</span>
                     <span id="stage-particle-3" class="particle-rise-3">🥳</span>
                 </div>
 
-                <!-- Floating Name Badges Above 3D Avatars -->
                 <div class="relative z-20 flex items-center justify-between px-4 sm:px-10 mb-1">
                     <div class="text-center">
                         <span id="stage-left-top-name" class="inline-block px-3.5 py-1 rounded-full bg-cyan-500/25 border border-cyan-300/50 font-display font-bold text-xs sm:text-sm text-cyan-200 shadow-lg">
@@ -1498,8 +1447,7 @@
                         </span>
                     </div>
                 </div>
-                <!-- Multimedia Video & Image Stage for 2 Boys Hugging / 2 Girls Hugging / Boy & Girl Handshaking -->
-                <!-- Multimedia Video Stage for 2 Boys Hugging (B2B.mp4), 2 Girls Hugging (G2G.mp4) & Boy-Girl Handshaking (G2B.mp4) -->
+
                 <div id="buddy-media-container" class="relative w-full h-72 sm:h-80 mx-auto rounded-2xl overflow-hidden bg-[#0a0720]/90 border border-white/15 flex items-center justify-center shadow-inner">
                     <video id="buddy-action-media-video" src="./animation/B2B.mp4" class="w-full h-full object-contain p-1 rounded-xl" autoplay loop muted playsinline controls></video>
                     <div id="buddy-media-fallback" class="hidden flex-col items-center justify-center p-4 text-center">
@@ -1514,7 +1462,6 @@
                     <input id="buddy-media-file-input" type="file" accept="video/*" class="hidden" onchange="loadCustomActionMedia(event)">
                 </div>
 
-                <!-- Role Badges Below Multimedia Stage -->
                 <div class="relative z-20 flex items-center justify-between px-4 sm:px-10 mt-2">
                     <span id="stage-left-name" class="font-display font-bold text-xs sm:text-sm text-slate-200 drop-shadow">⏳ Late replier</span>
                     <span id="stage-right-name" class="font-display font-bold text-xs sm:text-sm text-slate-200 drop-shadow">🍔 Food critic</span>
@@ -1585,96 +1532,37 @@
     <!-- Hidden Canvas for Generating Downloadable/Shareable PNG Card -->
     <canvas id="card-export-canvas" width="900" height="540" class="hidden"></canvas>
 
+    <!-- Custom Delete Wish Confirmation Modal -->
+    <div id="delete-wish-confirm-modal" class="fixed inset-0 z-[115] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="bg-gradient-to-br from-[#191242] via-[#26124d] to-[#121638] border-2 border-rose-400/50 rounded-3xl max-w-sm w-full p-6 shadow-[0_0_45px_rgba(244,63,94,0.4)] text-center relative">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-3xl">
+                🗑️
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2">
+                Delete Floating Wish?
+            </h3>
+            <p id="delete-wish-confirm-msg" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+                Are you sure you want to delete this wish for ALL buddies?
+            </p>
+            <div id="delete-wish-preview-box" class="bg-black/30 border border-white/10 rounded-xl p-3 text-xs text-pink-200 italic mb-5 line-clamp-3">
+                "Wish preview..."
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="closeDeleteWishConfirmModal()" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 font-bold text-xs sm:text-sm transition cursor-pointer">
+                    Cancel
+                </button>
+                <button type="button" onclick="confirmDeleteFloatingWish()" class="py-3 px-4 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:opacity-95 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-rose-500/30 transition cursor-pointer">
+                    Yes, Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-5 right-5 z-[120] transform translate-y-24 opacity-0 transition-all duration-300 bg-[#18133a] border border-pink-400/40 text-white px-5 py-3.5 rounded-2xl shadow-2xl text-sm font-semibold flex items-center gap-2.5 max-w-sm">
         <span id="toast-icon">🎉</span>
         <span id="toast-msg">Notification</span>
     </div>
-
-    <!-- Real-Time Cross-Device Sync Bridge for Floating Wishes -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        async function initLiveSquadCloudSync() {
-            const syncPill = document.getElementById('cloud-sync-pill');
-            if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                return;
-            }
-            try {
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const appId = typeof __app_id !== 'undefined' ? __app_id : 'best-buddies-forever-4th';
-                const app = initializeApp(firebaseConfig);
-                const auth = getAuth(app);
-                const db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                const user = auth.currentUser;
-                if (!user) return;
-
-                const wishesCol = collection(db, 'artifacts', appId, 'public', 'data', 'floating_wishes');
-
-                // Real-time listener: updates floating wishes across ALL devices automatically
-                onSnapshot(wishesCol, (snapshot) => {
-                    const cloudItems = [];
-                    snapshot.forEach((docSnap) => {
-                        const data = docSnap.data();
-                        if (data && data.author && data.text) {
-                            cloudItems.push({
-                                cloudDocId: docSnap.id,
-                                id: data.id || docSnap.id,
-                                author: data.author,
-                                text: data.text,
-                                date: data.date || '13/11/2026',
-                                createdAt: data.createdAt || 0
-                            });
-                        }
-                    });
-                    cloudItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-                    if (typeof window.syncCloudWishesFromRealtime === 'function') {
-                        window.syncCloudWishesFromRealtime(cloudItems);
-                    }
-                    if (syncPill) {
-                        syncPill.textContent = '🟢 Live Multi-Device Sync Active';
-                    }
-                }, (err) => {
-                    if (syncPill) syncPill.textContent = '🟡 Saved on Device';
-                });
-
-                // Expose add/delete handlers to main script
-                window.saveWishToLiveCloud = async function(wishObj) {
-                    if (!auth.currentUser) return;
-                    try {
-                        await addDoc(wishesCol, {
-                            id: wishObj.id,
-                            author: wishObj.author,
-                            text: wishObj.text,
-                            date: wishObj.date || '13/11/2026',
-                            createdAt: Date.now()
-                        });
-                    } catch (e) {}
-                };
-
-                window.deleteWishFromLiveCloud = async function(cloudDocId) {
-                    if (!auth.currentUser || !cloudDocId) return;
-                    try {
-                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'floating_wishes', cloudDocId));
-                    } catch (e) {}
-                };
-            } catch (err) {
-                if (syncPill) syncPill.textContent = '🟡 Saved on Device';
-            }
-        }
-
-        initLiveSquadCloudSync();
-    </script>
 
     <script>
         // ==========================================
@@ -1847,19 +1735,16 @@
         }
 
         // ==========================================
-        // 2B. VIDEO STAGE FOR B2B (2 BOYS HUG), G2G (2 GIRLS HUG) & G2B (BOY-GIRL HANDSHAKE)
+        // 2B. VIDEO STAGE FOR B2B, G2G & G2B
         // ==========================================
         const customActionMediaOverrides = {};
+        let currentActionMediaKey = 'B2B';
 
         function getActionMediaConfig(first, second, isSameGender) {
             if (isSameGender && first.gender === 'boy') {
                 return {
                     key: 'B2B',
-                    videoCandidates: [
-                        './animation/B2B.mp4',
-                        'animation/B2B.mp4',
-                        './animation/b2b.mp4'
-                    ],
+                    videoCandidates: ['./animation/B2B.mp4', 'animation/B2B.mp4', './animation/b2b.mp4'],
                     fallbackEmoji: '👦🤗👦',
                     hint: 'Expected ./animation/B2B.mp4 for 2 Boys Hugging!'
                 };
@@ -1867,29 +1752,18 @@
             if (isSameGender && first.gender === 'girl') {
                 return {
                     key: 'G2G',
-                    videoCandidates: [
-                        './animation/G2G.mp4',
-                        'animation/G2G.mp4',
-                        './animation/g2g.mp4'
-                    ],
+                    videoCandidates: ['./animation/G2G.mp4', 'animation/G2G.mp4', './animation/g2g.mp4'],
                     fallbackEmoji: '👧🤗👧',
                     hint: 'Expected ./animation/G2G.mp4 for 2 Girls Hugging!'
                 };
             }
             return {
                 key: 'G2B',
-                videoCandidates: [
-                    './animation/G2B.mp4',
-                    'animation/G2B.mp4',
-                    './animation/B2G.mp4',
-                    './animation/g2b.mp4'
-                ],
+                videoCandidates: ['./animation/G2B.mp4', 'animation/G2B.mp4', './animation/B2G.mp4', './animation/g2b.mp4'],
                 fallbackEmoji: '👦🤝👧',
                 hint: 'Expected ./animation/G2B.mp4 for Boy & Girl Handshaking!'
             };
         }
-
-        let currentActionMediaKey = 'B2B';
 
         function showActionVideo(srcUrl) {
             const videoEl = document.getElementById('buddy-action-media-video');
@@ -1949,12 +1823,7 @@
             const file = event.target.files && event.target.files[0];
             if (!file) return;
             const objectUrl = URL.createObjectURL(file);
-
-            customActionMediaOverrides[currentActionMediaKey] = {
-                type: 'video',
-                url: objectUrl
-            };
-
+            customActionMediaOverrides[currentActionMediaKey] = { type: 'video', url: objectUrl };
             showActionVideo(objectUrl);
             showToast(`Custom video loaded for ${currentActionMediaKey}! 🎬`, '🥳');
         }
@@ -1969,7 +1838,6 @@
             const leftName = document.getElementById('stage-left-name');
             const rightName = document.getElementById('stage-right-name');
             const centerEmblem = document.getElementById('stage-center-emblem');
-
             const p1 = document.getElementById('stage-particle-1');
             const p2 = document.getElementById('stage-particle-2');
             const p3 = document.getElementById('stage-particle-3');
@@ -2052,10 +1920,102 @@
         }
 
         // ==========================================
-        // 4. SHARED & REFRESH-SAFE FLOATING WISHES SYSTEM
+        // 4. CROSS-DEVICE & CROSS-PROFILE FLOATING WISHES + DELETE CONFIRMATION
         // ==========================================
+        const WISHES_LOCAL_KEY = 'bbf_fab8_floating_wishes_v1';
+        const DELETED_IDS_LOCAL_KEY = 'bbf_fab8_deleted_wish_ids_v1';
+        const MQTT_RETAINED_TOPIC = 'best-buddies-forever-fab8-2022/retained-wishes-v4';
+        const MQTT_BROKERS = [
+            { name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
+            { name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' }
+        ];
+
         let wishesData = [];
+        let deletedWishIds = new Set();
         let floatingVisible = true;
+        let mqttClients = [];
+        let squadBroadcast = null;
+
+        try {
+            if ('BroadcastChannel' in window) {
+                squadBroadcast = new BroadcastChannel('bbf_fab8_wishes_channel');
+                squadBroadcast.onmessage = (ev) => {
+                    if (ev.data && Array.isArray(ev.data.wishes)) {
+                        if (Array.isArray(ev.data.deletedIds)) {
+                            ev.data.deletedIds.forEach(id => deletedWishIds.add(String(id)));
+                            persistDeletedIdsLocally();
+                        }
+                        wishesData = mergeWishesLists(ev.data.wishes, wishesData);
+                        persistWishesLocally();
+                        renderFloatingWishes();
+                    }
+                };
+            }
+        } catch (e) {}
+
+        function loadSavedWishesOnBoot() {
+            try {
+                const rawDeleted = localStorage.getItem(DELETED_IDS_LOCAL_KEY);
+                if (rawDeleted) {
+                    const parsedDel = JSON.parse(rawDeleted);
+                    if (Array.isArray(parsedDel)) {
+                        parsedDel.forEach(id => deletedWishIds.add(String(id)));
+                    }
+                }
+            } catch (e) {}
+
+            try {
+                const raw = localStorage.getItem(WISHES_LOCAL_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        wishesData = mergeWishesLists(parsed, []);
+                    }
+                }
+            } catch (e) {}
+
+            try {
+                if (window.location.hash && window.location.hash.startsWith('#wishes=')) {
+                    const b64 = decodeURIComponent(window.location.hash.slice('#wishes='.length));
+                    const jsonStr = decodeURIComponent(escape(atob(b64)));
+                    const hashWishes = JSON.parse(jsonStr);
+                    if (Array.isArray(hashWishes)) {
+                        wishesData = mergeWishesLists(hashWishes, wishesData);
+                        persistWishesLocally();
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function persistWishesLocally() {
+            try {
+                localStorage.setItem(WISHES_LOCAL_KEY, JSON.stringify(wishesData));
+            } catch (e) {}
+        }
+
+        function persistDeletedIdsLocally() {
+            try {
+                localStorage.setItem(DELETED_IDS_LOCAL_KEY, JSON.stringify(Array.from(deletedWishIds)));
+            } catch (e) {}
+        }
+
+        function copySquadSyncLink() {
+            try {
+                const jsonStr = JSON.stringify(wishesData);
+                const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+                const baseUrl = window.location.href.split('#')[0];
+                const fullUrl = `${baseUrl}#wishes=${encodeURIComponent(b64)}`;
+                const tempInput = document.createElement('input');
+                tempInput.value = fullUrl;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('Live Sync Link copied! Paste in WhatsApp 🔗', '📋');
+            } catch (e) {
+                showToast('Could not copy sync link', '⚠️');
+            }
+        }
 
         const floatingColors = [
             'from-pink-600/90 to-rose-700/90 border-pink-300/40',
@@ -2087,39 +2047,100 @@
             const seen = new Set();
             [...(Array.isArray(listA) ? listA : []), ...(Array.isArray(listB) ? listB : [])].forEach(item => {
                 if (!item || !item.author || !item.text) return;
+                const itemId = String(item.id || `${item.author.trim().toLowerCase()}::${item.text.trim().toLowerCase()}`);
+                if (deletedWishIds.has(itemId)) return;
                 const key = `${item.author.trim().toLowerCase()}::${item.text.trim().toLowerCase()}`;
                 if (!seen.has(key)) {
                     seen.add(key);
                     merged.push({
                         cloudDocId: item.cloudDocId || null,
-                        id: item.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                        id: itemId,
                         author: item.author.trim(),
                         text: item.text.trim(),
                         date: item.date || '13/11/2026',
                         createdAt: item.createdAt || 0
                     });
-                } else if (item.cloudDocId) {
-                    const existing = merged.find(m => `${m.author.toLowerCase()}::${m.text.toLowerCase()}` === key);
-                    if (existing && !existing.cloudDocId) existing.cloudDocId = item.cloudDocId;
                 }
             });
+            merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             return merged;
         }
 
-        window.syncCloudWishesFromRealtime = function(cloudItems) {
-            wishesData = mergeWishesLists(cloudItems, wishesData);
-            renderFloatingWishes();
-        };
+        function publishRetainedStateToAllBrokers() {
+            const payloadObj = {
+                wishes: wishesData,
+                deletedIds: Array.from(deletedWishIds),
+                updatedAt: Date.now()
+            };
+            const payloadStr = JSON.stringify(payloadObj);
 
-        async function fetchSharedCloudWishes() {
-            // Handled live by onSnapshot in initLiveSquadCloudSync
-            renderFloatingWishes();
+            if (squadBroadcast) {
+                try { squadBroadcast.postMessage(payloadObj); } catch (e) {}
+            }
+
+            mqttClients.forEach(client => {
+                if (client && client.connected) {
+                    try {
+                        client.publish(MQTT_RETAINED_TOPIC, payloadStr, { qos: 1, retain: true });
+                    } catch (e) {}
+                }
+            });
         }
 
-        async function pushSharedCloudWishes(latestWish) {
-            if (latestWish && typeof window.saveWishToLiveCloud === 'function') {
-                await window.saveWishToLiveCloud(latestWish);
+        function initMqttCloudSync() {
+            const syncPill = document.getElementById('cloud-sync-pill');
+            if (typeof mqtt === 'undefined') {
+                if (syncPill) syncPill.textContent = '🟡 Saved on Device';
+                return;
             }
+
+            MQTT_BROKERS.forEach(broker => {
+                try {
+                    const clientId = 'bbf_' + Math.random().toString(36).slice(2, 10);
+                    const client = mqtt.connect(broker.url, {
+                        clientId,
+                        protocolVersion: 4,
+                        keepalive: 30,
+                        reconnectPeriod: 4000,
+                        clean: true
+                    });
+
+                    client.on('connect', () => {
+                        if (syncPill) {
+                            syncPill.textContent = '🟢 Live Multi-Device Sync Active';
+                        }
+                        client.subscribe(MQTT_RETAINED_TOPIC, { qos: 1 }, () => {
+                            if (wishesData.length > 0 || deletedWishIds.size > 0) {
+                                publishRetainedStateToAllBrokers();
+                            }
+                        });
+                    });
+
+                    client.on('message', (topic, message) => {
+                        if (topic !== MQTT_RETAINED_TOPIC) return;
+                        try {
+                            const data = JSON.parse(message.toString());
+                            if (data && Array.isArray(data.deletedIds)) {
+                                data.deletedIds.forEach(id => deletedWishIds.add(String(id)));
+                                persistDeletedIdsLocally();
+                            }
+                            if (data && Array.isArray(data.wishes)) {
+                                wishesData = mergeWishesLists(data.wishes, wishesData);
+                                persistWishesLocally();
+                                renderFloatingWishes();
+                            }
+                        } catch (e) {}
+                    });
+
+                    mqttClients.push(client);
+                } catch (e) {}
+            });
+        }
+
+        function forceManualCloudSync() {
+            publishRetainedStateToAllBrokers();
+            renderFloatingWishes();
+            showToast('Synced floating wishes with Fab 8 squad! 🔄', '🟢');
         }
 
         function renderFloatingWishes() {
@@ -2194,14 +2215,59 @@
             }
         }
 
-        async function deleteFloatingWish(index) {
+        let pendingDeleteWishIndex = -1;
+        let pendingDeleteWishId = null;
+
+        function deleteFloatingWish(index) {
             if (index < 0 || index >= wishesData.length) return;
-            const removed = wishesData.splice(index, 1)[0];
-            renderFloatingWishes();
-            showToast(`Deleted ${removed.author}'s wish 🗑️`, '🗑️');
-            if (removed.cloudDocId && typeof window.deleteWishFromLiveCloud === 'function') {
-                await window.deleteWishFromLiveCloud(removed.cloudDocId);
+            const targetWish = wishesData[index];
+            pendingDeleteWishIndex = index;
+            pendingDeleteWishId = targetWish.id || null;
+
+            const modal = document.getElementById('delete-wish-confirm-modal');
+            const msgEl = document.getElementById('delete-wish-confirm-msg');
+            const previewEl = document.getElementById('delete-wish-preview-box');
+
+            if (msgEl) {
+                msgEl.innerHTML = `Are you sure you want to delete <strong class="text-amber-300">${escapeHTML(targetWish.author)}</strong>'s wish for <strong>ALL buddies</strong>?`;
             }
+            if (previewEl) {
+                previewEl.textContent = `"${targetWish.text}"`;
+            }
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeDeleteWishConfirmModal() {
+            pendingDeleteWishIndex = -1;
+            pendingDeleteWishId = null;
+            const modal = document.getElementById('delete-wish-confirm-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function confirmDeleteFloatingWish() {
+            let idx = pendingDeleteWishIndex;
+            if (pendingDeleteWishId) {
+                const foundIdx = wishesData.findIndex(w => w.id === pendingDeleteWishId);
+                if (foundIdx !== -1) idx = foundIdx;
+            }
+            closeDeleteWishConfirmModal();
+
+            if (idx < 0 || idx >= wishesData.length) return;
+            const removed = wishesData.splice(idx, 1)[0];
+            if (removed && removed.id) {
+                deletedWishIds.add(String(removed.id));
+                persistDeletedIdsLocally();
+            }
+            persistWishesLocally();
+            renderFloatingWishes();
+            publishRetainedStateToAllBrokers();
+            showToast(`Deleted ${removed.author}'s wish for all buddies 🗑️`, '🗑️');
         }
 
         function toggleFloatingWishes() {
@@ -2212,7 +2278,7 @@
 
         const wishForm = document.getElementById('wish-form');
         if (wishForm) {
-            wishForm.addEventListener('submit', async function(e) {
+            wishForm.addEventListener('submit', function(e) {
                 e.preventDefault();
                 const nameInput = document.getElementById('wish-name');
                 const textInput = document.getElementById('wish-text');
@@ -2228,15 +2294,14 @@
                     createdAt: Date.now()
                 };
                 wishesData.unshift(newWish);
-
                 floatingVisible = true;
-
+                persistWishesLocally();
                 renderFloatingWishes();
+                publishRetainedStateToAllBrokers();
+
                 triggerConfettiBurst(0.5, 0.45);
                 nameInput.value = '';
                 textInput.value = '';
-
-                pushSharedCloudWishes(newWish);
 
                 sendCardAndOpenShareModal({
                     type: '🎈 Floating Anniversary Wish',
@@ -2339,7 +2404,7 @@
         }
 
         // ==========================================
-        // 7. GAME 1: FAB 8 LIVE SQUAD HOT POTATO & PASS-THE-BOMB
+        // 7. GAME 1: FAB 8 LIVE SQUAD HOT POTATO & PASS-THE-BOMB (30 WHATSAPP DARES)
         // ==========================================
         let bombActive = false;
         let bombIndex = 0;
@@ -2348,14 +2413,41 @@
         let bombExplodeTimeout = null;
         let bombIntervalMs = 260;
         let lastBombVictim = null;
+        let shuffledDareDeck = [];
 
-        const bombDares = [
-            "Drop a voice note singing 'Happy 4th Anniversary Best Buddies' in the WhatsApp group right now!",
-            "Send your funniest unfiltered selfie in 😍Best buddies forever🥳 within 30 seconds!",
-            "Treat the Fab 8 squad to samosas or chai on our next hangout!",
-            "Write a 3-line appreciation post for the person sitting right after you in the Fab 8 list!",
-            "Change your WhatsApp bio to '😍Best buddies forever🥳 4 Years Strong!' for 24 hours!"
+        const whatsappSquadDares = [
+            "Send a 10-second WhatsApp voice note singing 'Happy Birthday Yuvaraj' in a dramatic opera voice! 🎤",
+            "Drop your funniest 0.5x front-camera selfie in 😍Best buddies forever🥳 right now — no filters! 🤳",
+            "Send 15 random WhatsApp stickers in a row without explaining why! 😂",
+            "Type a dramatic 4-line paragraph in the WhatsApp group confessing your biggest food craving right now! 🍔",
+            "Record a WhatsApp voice note imitating Shashi's 4-minute podcast intro style! 🎙️",
+            "Send the 5th photo from your phone gallery in 😍Best buddies forever🥳 right now! 📸",
+            "Reply to the oldest message in 😍Best buddies forever🥳 with 'I totally agree with this!' ⏳",
+            "Send a WhatsApp voice note saying 'Gopi is the undisputed Meme King' 5 times super fast! 👑",
+            "Post 'I am sponsoring biryani/shawarma for the Fab 8 squad this week!' in the WhatsApp chat! 🍛",
+            "Send a WhatsApp video note doing your best Bollywood hero slow-motion walk! 🎬",
+            "Change your WhatsApp About/Status to '😍Best buddies forever🥳 — 4 Years of Madness!' for 24 hours! ✨",
+            "Send a voice note trying to laugh like a cartoon villain for 8 straight seconds! 😈",
+            "Tag any 3 buddies in 😍Best buddies forever🥳 and give each of them a brand-new funny nickname! 🏷️",
+            "Send your most used emoji 25 times in a single WhatsApp message! 🔥",
+            "Send a WhatsApp voice note whispering a top-secret fake rumor about a Goa trip tomorrow! 🗺️",
+            "Screenshot your WhatsApp frequent emojis tab and drop it in the group right now! 😅",
+            "Send a voice note giving a 5-star restaurant review of Sai's homemade Bread Omelet! 🍳",
+            "Message 'Guys urgent meeting in 2 mins!' in the group and then send a dancing sticker! 🕺",
+            "Record a voice note speaking only in movie dialogues for 12 seconds! 🎥",
+            "Send a selfie making the weirdest face possible and set it as your sticker in the chat! 🤪"
         ];
+
+        function getNextUniqueWhatsAppDare() {
+            if (shuffledDareDeck.length === 0) {
+                shuffledDareDeck = [...whatsappSquadDares];
+                for (let i = shuffledDareDeck.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffledDareDeck[i], shuffledDareDeck[j]] = [shuffledDareDeck[j], shuffledDareDeck[i]];
+                }
+            }
+            return shuffledDareDeck.pop();
+        }
 
         function renderHotPotatoRing(activeIdx = -1, exploded = false) {
             const ring = document.getElementById('hot-potato-ring');
@@ -2383,16 +2475,25 @@
             }).join('');
         }
 
+        function startBombTickInterval() {
+            clearInterval(bombStepTimer);
+            bombStepTimer = setInterval(() => {
+                bombIndex = (bombIndex + bombDirection + fab8Roster.length) % fab8Roster.length;
+                renderHotPotatoRing(bombIndex, false);
+            }, bombIntervalMs);
+        }
+
         function startHotPotatoGame() {
             if (bombActive) return;
             bombActive = true;
             bombIndex = Math.floor(Math.random() * fab8Roster.length);
             bombDirection = 1;
-            bombIntervalMs = 240;
+            bombIntervalMs = 340;
 
             const startBtn = document.getElementById('bomb-start-btn');
             const passBtn = document.getElementById('bomb-pass-btn');
             const revBtn = document.getElementById('bomb-reverse-btn');
+            const newDareBtn = document.getElementById('bomb-new-dare-btn');
             const shareBtn = document.getElementById('bomb-share-btn');
             const titleEl = document.getElementById('bomb-status-title');
             const subEl = document.getElementById('bomb-status-sub');
@@ -2400,16 +2501,13 @@
             if (startBtn) startBtn.disabled = true;
             if (passBtn) passBtn.disabled = false;
             if (revBtn) revBtn.disabled = false;
+            if (newDareBtn) newDareBtn.classList.add('hidden');
             if (shareBtn) shareBtn.classList.add('hidden');
             if (titleEl) titleEl.textContent = '💣 Fuse Lit! Pass the Bomb Fast!';
             if (subEl) subEl.textContent = 'Tap "Pass Now!" or "Reverse" before the timer hits zero!';
 
             renderHotPotatoRing(bombIndex, false);
-
-            bombStepTimer = setInterval(() => {
-                bombIndex = (bombIndex + bombDirection + fab8Roster.length) % fab8Roster.length;
-                renderHotPotatoRing(bombIndex, false);
-            }, bombIntervalMs);
+            startBombTickInterval();
 
             const fuseDuration = 4500 + Math.random() * 4500;
             bombExplodeTimeout = setTimeout(() => {
@@ -2420,22 +2518,30 @@
                 if (revBtn) revBtn.disabled = true;
 
                 const victim = fab8Roster[bombIndex];
-                const dare = bombDares[Math.floor(Math.random() * bombDares.length)];
+                const dare = getNextUniqueWhatsAppDare();
                 lastBombVictim = { buddy: victim, dare };
 
                 renderHotPotatoRing(bombIndex, true);
                 triggerConfettiBurst(0.5, 0.6);
 
                 if (titleEl) titleEl.textContent = `💥 BOOM! Caught ${victim.name} ${victim.emoji}!`;
-                if (subEl) subEl.textContent = `Anniversary Dare: ${dare}`;
+                if (subEl) subEl.textContent = `WhatsApp Dare: ${dare}`;
+                if (newDareBtn) newDareBtn.classList.remove('hidden');
                 if (shareBtn) shareBtn.classList.remove('hidden');
             }, fuseDuration);
         }
 
         function manualPassBomb() {
             if (!bombActive) return;
+            const prevBuddy = fab8Roster[bombIndex];
             bombIndex = (bombIndex + bombDirection + fab8Roster.length) % fab8Roster.length;
+            const nextBuddy = fab8Roster[bombIndex];
             renderHotPotatoRing(bombIndex, false);
+            startBombTickInterval();
+            const subEl = document.getElementById('bomb-status-sub');
+            if (subEl) {
+                subEl.textContent = `⚡ ${prevBuddy.name} passed the bomb to ${nextBuddy.name} ${nextBuddy.emoji}!`;
+            }
         }
 
         function reverseBombDirection() {
@@ -2444,12 +2550,21 @@
             showToast('Direction Reversed! 🔄', '🔄');
         }
 
+        function rerollBombDare() {
+            if (!lastBombVictim) return;
+            const newDare = getNextUniqueWhatsAppDare();
+            lastBombVictim.dare = newDare;
+            const subEl = document.getElementById('bomb-status-sub');
+            if (subEl) subEl.textContent = `WhatsApp Dare: ${newDare}`;
+            showToast('Rolled a fresh WhatsApp dare! 🎲', '🎲');
+        }
+
         function shareBombLoserCard() {
             if (!lastBombVictim) return;
             sendCardAndOpenShareModal({
-                type: '💣 Hot Potato Party Challenge',
+                type: '💣 Hot Potato WhatsApp Dare',
                 headline: `${lastBombVictim.buddy.name} ${lastBombVictim.buddy.emoji} Caught the Bomb!`,
-                body: `4th Anniversary Challenge: ${lastBombVictim.dare}`,
+                body: `WhatsApp Dare: ${lastBombVictim.dare}`,
                 author: 'Fab 8 Party Bomb'
             });
         }
@@ -2665,7 +2780,6 @@
                 item.y += item.speed;
                 item.el.style.top = `${item.y}px`;
 
-                // Catch detection near bottom
                 if (item.y >= arenaH - 54 && item.y <= arenaH - 14 && Math.abs(item.x - arcadePlayerX) < 11) {
                     if (item.good) {
                         arcadeScore += item.points * arcadeCombo;
@@ -2722,32 +2836,33 @@
         }
 
         // ==========================================
-        // 9B. GOPI BIRTHDAY WISH LAUNCHER
+        // 9B. YUVARAJ DECEMBER 7TH BIRTHDAY WISH LAUNCHER
         // ==========================================
-        function sendGopiBirthdayWish() {
-            const senderInput = document.getElementById('gopi-bday-sender');
-            const msgInput = document.getElementById('gopi-bday-msg');
+        function sendYuvarajBirthdayWish() {
+            const senderInput = document.getElementById('yuvaraj-bday-sender');
+            const msgInput = document.getElementById('yuvaraj-bday-msg');
             const sender = (senderInput && senderInput.value.trim()) || 'Fab 8 Squad';
-            const msg = (msgInput && msgInput.value.trim()) || 'Happy Birthday Gopi! 😂🎂🥳';
+            const msg = (msgInput && msgInput.value.trim()) || 'Happy Birthday Yuvaraj! 🍔🎂🥳';
 
             const newWish = {
                 id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-                author: `${sender} → Gopi 🎂`,
+                author: `${sender} → Yuvaraj 🎂`,
                 text: msg,
-                date: 'Nov B’day',
+                date: 'Dec 7 B’day',
                 createdAt: Date.now()
             };
             wishesData.unshift(newWish);
             floatingVisible = true;
+            persistWishesLocally();
             renderFloatingWishes();
-            pushSharedCloudWishes(newWish);
+            publishRetainedStateToAllBrokers();
 
             triggerConfettiBurst(0.3, 0.4);
             setTimeout(() => triggerConfettiBurst(0.7, 0.4), 220);
 
             sendCardAndOpenShareModal({
-                type: '🎂 Happy Birthday Gopi 😂🥳',
-                headline: `Happy Birthday Gopi!`,
+                type: '🎂 Happy Birthday Yuvaraj 🍔🥳',
+                headline: 'Happy Birthday Yuvaraj!',
                 body: msg,
                 author: sender
             });
@@ -2925,9 +3040,10 @@
             }
         }
 
-        // Initialize all sections immediately on page load
+        // Initialize all sections cleanly on page load
+        loadSavedWishesOnBoot();
         renderFloatingWishes();
-        fetchSharedCloudWishes();
+        initMqttCloudSync();
         renderHotPotatoRing(-1, false);
         initMemoryGame();
     </script>

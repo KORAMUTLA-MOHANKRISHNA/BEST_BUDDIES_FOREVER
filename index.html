@@ -125,19 +125,10 @@
             66% { transform: translate3d(-12px, -8px, 0) rotate(-1deg); }
             100% { transform: translate3d(0px, 0px, 0) rotate(-1.5deg); }
         }
-        @keyframes birthdayCrownFloat {
-            0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); }
-            50% { transform: translateY(-8px) rotate(6deg) scale(1.1); }
-        }
-        @keyframes birthdayRaySpin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        .bday-crown-anim {
-            animation: birthdayCrownFloat 2.4s ease-in-out infinite;
-        }
-        .bday-halo-spin {
-            animation: birthdayRaySpin 14s linear infinite;
+        @keyframes wishPopIn {
+            0% { opacity: 0; transform: scale(0.5) translateY(30px); }
+            70% { opacity: 1; transform: scale(1.06) translateY(-4px); }
+            100% { opacity: 1; transform: scale(1) translateY(0px); }
         }
         @keyframes marqueeScroll {
             0% { transform: translateX(0%); }
@@ -153,8 +144,8 @@
         }
         .floating-wish-bubble {
             pointer-events: auto;
-            animation: wishDrift var(--drift-dur, 7s) ease-in-out infinite;
-            animation-delay: var(--drift-delay, 0s);
+            animation: wishPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), wishDrift var(--drift-dur, 7s) ease-in-out infinite;
+            animation-delay: 0s, var(--drift-delay, 0s);
             transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
         .floating-wish-bubble:hover {
@@ -1121,7 +1112,27 @@
                         <div class="text-center pt-1">
                             <span class="bg-[#182229] text-pink-300 text-[11px] font-semibold px-3 py-1 rounded-lg shadow">🔒 Fab 8 Buddies-Only Live Chat</span>
                         </div>
-                        <div id="live-squad-chat-messages" class="space-y-2.5 max-h-[270px] overflow-y-auto pr-1"></div>
+                        <div id="live-squad-chat-messages" class="space-y-2.5 max-h-[290px] overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <!-- WhatsApp-Style Quoted Reply Preview Bar -->
+                    <div id="chat-reply-preview-bar" class="hidden bg-[#182229] px-3.5 py-2 border-t border-white/10 items-center justify-between gap-2">
+                        <div class="border-l-4 border-emerald-400 bg-[#202c33] rounded-r-lg px-2.5 py-1.5 min-w-0 flex-1">
+                            <div id="chat-reply-preview-sender" class="text-[11px] font-bold text-emerald-300 truncate">Replying to Buddy</div>
+                            <div id="chat-reply-preview-text" class="text-xs text-slate-300 truncate">Message preview...</div>
+                        </div>
+                        <button type="button" onclick="cancelSquadChatReply()" aria-label="Cancel reply" class="w-7 h-7 rounded-full bg-white/10 hover:bg-rose-500/80 text-slate-300 hover:text-white text-xs font-bold flex items-center justify-center shrink-0 transition cursor-pointer">
+                            ✕
+                        </button>
+                    </div>
+
+                    <!-- WhatsApp-Style Emoji Picker Drawer -->
+                    <div id="chat-emoji-drawer" class="hidden bg-[#182229] px-3 py-2.5 border-t border-white/10">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div id="chat-emoji-tabs" class="flex items-center gap-1 overflow-x-auto text-sm"></div>
+                            <button type="button" onclick="toggleSquadEmojiDrawer()" class="text-[11px] text-slate-400 hover:text-white font-bold shrink-0 cursor-pointer">Close ✕</button>
+                        </div>
+                        <div id="chat-emoji-grid" class="grid grid-cols-8 sm:grid-cols-10 gap-1 text-xl max-h-40 overflow-y-auto pr-1"></div>
                     </div>
 
                     <!-- WhatsApp-Style Live Message Input Bar (Restricted to The Fab 8 Buddies Only) -->
@@ -1136,9 +1147,12 @@
                             <option value="Minni">Minni 🌙</option>
                             <option value="Yuvaraj">Yuvaraj 🍔</option>
                         </select>
-                        <div class="flex items-center gap-2 flex-1">
-                            <input type="text" id="squad-chat-input" placeholder="Type a message or record a voice note..." class="flex-1 px-3.5 py-2 rounded-full bg-[#2a3942] text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-emerald-400">
-                            <button type="button" id="squad-voice-btn" onclick="toggleSquadVoiceRecording()" aria-label="Record voice note" title="Record & Send Voice Note" class="px-3 h-9 rounded-full bg-[#2a3942] hover:bg-rose-600 border border-emerald-500/30 text-emerald-300 hover:text-white font-bold text-xs flex items-center justify-center gap-1 shrink-0 shadow transition cursor-pointer">
+                        <div class="flex items-center gap-1.5 flex-1">
+                            <button type="button" id="squad-emoji-toggle-btn" onclick="toggleSquadEmojiDrawer()" aria-label="Open emojis" title="Emojis" class="w-9 h-9 rounded-full bg-[#2a3942] hover:bg-amber-500/25 border border-white/10 text-base flex items-center justify-center shrink-0 transition cursor-pointer">
+                                😊
+                            </button>
+                            <input type="text" id="squad-chat-input" placeholder="Message or voice note..." class="flex-1 min-w-0 px-3.5 py-2 rounded-full bg-[#2a3942] text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-emerald-400">
+                            <button type="button" id="squad-voice-btn" onclick="toggleSquadVoiceRecording()" aria-label="Record voice note" title="Record & Send Voice Note" class="px-2.5 h-9 rounded-full bg-[#2a3942] hover:bg-rose-600 border border-emerald-500/30 text-emerald-300 hover:text-white font-bold text-xs flex items-center justify-center gap-1 shrink-0 shadow transition cursor-pointer">
                                 <span id="squad-voice-icon">🎙️</span>
                                 <span id="squad-voice-timer" class="hidden text-[11px] font-mono">0:00</span>
                             </button>
@@ -1176,7 +1190,7 @@
                     <p class="text-xs text-slate-300 mb-4">Your wish will stay floating for everyone in the squad!</p>
                     <div class="space-y-3">
                         <input type="text" id="wish-name" placeholder="Your Name (e.g. Gowri / Sai / Shashi)" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">
-                        <textarea id="wish-text" rows="3" placeholder="Write your 4th anniversary or Yuvaraj birthday wish for the squad..." required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
+                        <textarea id="wish-text" rows="3" placeholder="Write your 4th anniversary, Yuvaraj or Mohan birthday wish for the squad..." required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
                         <button type="submit" id="wish-submit-btn" class="w-full py-3.5 rounded-xl neon-animated-bg text-white font-extrabold text-sm shadow-lg shadow-pink-500/30 hover:opacity-95 transition cursor-pointer">
                             🎈 Float Wish on Site, Email & Share Card
                         </button>
@@ -1186,7 +1200,7 @@
                 <div class="glass-dark rounded-3xl p-5 shadow-xl">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-xs font-extrabold uppercase tracking-wider text-pink-300">✨ Squad Floating Wishes Status</span>
-                        <span id="wishes-board-counter" class="text-xs font-bold text-amber-300">0 / 8 Buddies Floated</span>
+                        <span id="wishes-board-counter" class="text-xs font-bold text-amber-300">0 Floating Wishes</span>
                     </div>
                     <div id="wishes-list" class="space-y-2.5 max-h-[260px] overflow-y-auto pr-1">
                         <div class="text-center py-6 text-xs text-slate-400 border border-dashed border-purple-500/30 rounded-2xl">
@@ -1952,10 +1966,11 @@
         // ==========================================
         // 4. CROSS-DEVICE & CROSS-PROFILE FLOATING WISHES + DELETE CONFIRMATION
         // ==========================================
-        const WISHES_LOCAL_KEY = 'bbf_fab8_floating_wishes_v1';
-        const DELETED_IDS_LOCAL_KEY = 'bbf_fab8_deleted_wish_ids_v1';
+        const WISHES_LOCAL_KEY = 'bbf_fab8_floating_wishes_v2';
+        const DELETED_IDS_LOCAL_KEY = 'bbf_fab8_deleted_wish_ids_v2';
         const SQUAD_CHAT_LOCAL_KEY = 'bbf_fab8_live_chat_v1';
-        const MQTT_RETAINED_TOPIC = 'best-buddies-forever-fab8-2022/retained-wishes-v4';
+        const MQTT_RETAINED_TOPIC = 'best-buddies-forever-fab8-2022/retained-wishes-v5';
+        const MQTT_WISH_EVENTS_TOPIC = 'best-buddies-forever-fab8-2022/wish-events-v5';
         const MQTT_CHAT_TOPIC = 'best-buddies-forever-fab8-2022/retained-chat-v1';
         const MQTT_BROKERS = [
             { name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
@@ -1969,6 +1984,7 @@
         let mqttClients = [];
         let squadBroadcast = null;
         let chatBroadcast = null;
+        let hasReceivedCloudState = false;
 
         const buddyChatMeta = {
             Gowri: { emoji: '🌪️', color: 'text-pink-400' },
@@ -1983,7 +1999,7 @@
 
         try {
             if ('BroadcastChannel' in window) {
-                squadBroadcast = new BroadcastChannel('bbf_fab8_wishes_channel');
+                squadBroadcast = new BroadcastChannel('bbf_fab8_wishes_channel_v2');
                 squadBroadcast.onmessage = (ev) => {
                     if (ev.data && Array.isArray(ev.data.wishes)) {
                         if (Array.isArray(ev.data.deletedIds)) {
@@ -2006,6 +2022,18 @@
                 };
             }
         } catch (e) {}
+
+        // Also sync across tabs via localStorage storage event
+        window.addEventListener('storage', (ev) => {
+            if (ev.key === WISHES_LOCAL_KEY || ev.key === DELETED_IDS_LOCAL_KEY) {
+                loadSavedWishesOnBoot();
+                renderFloatingWishes();
+            }
+            if (ev.key === SQUAD_CHAT_LOCAL_KEY) {
+                loadSavedChatOnBoot();
+                renderSquadChat();
+            }
+        });
 
         function loadSavedWishesOnBoot() {
             try {
@@ -2076,18 +2104,25 @@
             'from-purple-600/90 to-indigo-700/90 border-purple-300/40',
             'from-sky-600/90 to-blue-700/90 border-sky-300/40',
             'from-amber-500/90 to-orange-600/90 border-amber-200/50',
-            'from-emerald-600/90 to-teal-700/90 border-emerald-300/40'
+            'from-emerald-600/90 to-teal-700/90 border-emerald-300/40',
+            'from-fuchsia-600/90 to-purple-800/90 border-fuchsia-300/40',
+            'from-cyan-600/90 to-teal-800/90 border-cyan-300/40',
+            'from-rose-600/90 to-pink-800/90 border-rose-300/40'
         ];
 
         const floatingPositions = [
-            { top: '14%', left: '3%' },
-            { top: '20%', right: '3%' },
-            { top: '38%', left: '2%' },
-            { top: '44%', right: '2%' },
-            { top: '62%', left: '3%' },
-            { top: '68%', right: '3%' },
-            { top: '80%', left: '5%' },
-            { top: '82%', right: '5%' }
+            { top: '13%', left: '1.5%' },
+            { top: '16%', right: '1.5%' },
+            { top: '31%', left: '1.5%' },
+            { top: '35%', right: '1.5%' },
+            { top: '49%', left: '1.5%' },
+            { top: '53%', right: '1.5%' },
+            { top: '67%', left: '1.5%' },
+            { top: '71%', right: '1.5%' },
+            { top: '22%', left: '14%' },
+            { top: '44%', right: '14%' },
+            { top: '62%', left: '14%' },
+            { top: '78%', right: '14%' }
         ];
 
         function escapeHTML(str) {
@@ -2098,26 +2133,35 @@
 
         function mergeWishesLists(listA, listB) {
             const merged = [];
-            const seen = new Set();
+            const seenIds = new Set();
             [...(Array.isArray(listA) ? listA : []), ...(Array.isArray(listB) ? listB : [])].forEach(item => {
                 if (!item || !item.author || !item.text) return;
-                const itemId = String(item.id || `${item.author.trim().toLowerCase()}::${item.text.trim().toLowerCase()}`);
+                const itemId = String(item.id || `${item.author.trim().toLowerCase()}::${item.text.trim().toLowerCase()}::${item.createdAt || 0}`);
                 if (deletedWishIds.has(itemId)) return;
-                const key = `${item.author.trim().toLowerCase()}::${item.text.trim().toLowerCase()}`;
-                if (!seen.has(key)) {
-                    seen.add(key);
+                if (!seenIds.has(itemId)) {
+                    seenIds.add(itemId);
                     merged.push({
-                        cloudDocId: item.cloudDocId || null,
                         id: itemId,
                         author: item.author.trim(),
                         text: item.text.trim(),
-                        date: item.date || '13/11/2026',
-                        createdAt: item.createdAt || 0
+                        date: item.date || 'Today',
+                        createdAt: Number(item.createdAt) || Date.now()
                     });
                 }
             });
             merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             return merged;
+        }
+
+        function publishWishEventToAllBrokers(eventObj) {
+            const eventStr = JSON.stringify(eventObj);
+            mqttClients.forEach(client => {
+                if (client && client.connected) {
+                    try {
+                        client.publish(MQTT_WISH_EVENTS_TOPIC, eventStr, { qos: 1, retain: false });
+                    } catch (e) {}
+                }
+            });
         }
 
         function publishRetainedStateToAllBrokers() {
@@ -2163,13 +2207,15 @@
                         if (syncPill) {
                             syncPill.textContent = '🟢 Live Multi-Device Sync Active';
                         }
-                        client.subscribe([MQTT_RETAINED_TOPIC, MQTT_CHAT_TOPIC], { qos: 1 }, () => {
-                            if (wishesData.length > 0 || deletedWishIds.size > 0) {
-                                publishRetainedStateToAllBrokers();
-                            }
-                            if (squadChatMessages.length > 0) {
-                                publishSquadChatToAllBrokers();
-                            }
+                        client.subscribe([MQTT_RETAINED_TOPIC, MQTT_WISH_EVENTS_TOPIC, MQTT_CHAT_TOPIC], { qos: 1 }, () => {
+                            setTimeout(() => {
+                                if (!hasReceivedCloudState && (wishesData.length > 0 || deletedWishIds.size > 0)) {
+                                    publishRetainedStateToAllBrokers();
+                                }
+                                if (squadChatMessages.length > 0) {
+                                    publishSquadChatToAllBrokers();
+                                }
+                            }, 900);
                         });
                     });
 
@@ -2185,17 +2231,41 @@
                             } catch (e) {}
                             return;
                         }
+
+                        if (topic === MQTT_WISH_EVENTS_TOPIC) {
+                            try {
+                                const evData = JSON.parse(message.toString());
+                                if (evData && evData.action === 'ADD_WISH' && evData.wish) {
+                                    wishesData = mergeWishesLists([evData.wish], wishesData);
+                                    persistWishesLocally();
+                                    renderFloatingWishes();
+                                } else if (evData && evData.action === 'DELETE_WISH' && evData.wishId) {
+                                    deletedWishIds.add(String(evData.wishId));
+                                    wishesData = wishesData.filter(w => String(w.id) !== String(evData.wishId));
+                                    persistDeletedIdsLocally();
+                                    persistWishesLocally();
+                                    renderFloatingWishes();
+                                }
+                            } catch (e) {}
+                            return;
+                        }
+
                         if (topic !== MQTT_RETAINED_TOPIC) return;
                         try {
                             const data = JSON.parse(message.toString());
+                            hasReceivedCloudState = true;
                             if (data && Array.isArray(data.deletedIds)) {
                                 data.deletedIds.forEach(id => deletedWishIds.add(String(id)));
                                 persistDeletedIdsLocally();
                             }
                             if (data && Array.isArray(data.wishes)) {
+                                const prevCount = wishesData.length;
                                 wishesData = mergeWishesLists(data.wishes, wishesData);
                                 persistWishesLocally();
                                 renderFloatingWishes();
+                                if (wishesData.length > prevCount) {
+                                    publishRetainedStateToAllBrokers();
+                                }
                             }
                         } catch (e) {}
                     });
@@ -2208,7 +2278,7 @@
         function forceManualCloudSync() {
             publishRetainedStateToAllBrokers();
             renderFloatingWishes();
-            showToast('Synced floating wishes with Fab 8 squad! 🔄', '🟢');
+            showToast(`Synced ${wishesData.length} floating wishes with Fab 8 squad! 🔄`, '🟢');
         }
 
         function renderFloatingWishes() {
@@ -2223,22 +2293,26 @@
                     : `Show Wishes (${wishesData.length})`;
             }
             if (boardCounter) {
-                boardCounter.textContent = `${wishesData.length} / 8 Buddies Floated`;
+                boardCounter.textContent = `${wishesData.length} Floating ${wishesData.length === 1 ? 'Wish' : 'Wishes'}`;
             }
 
             if (layer) {
                 layer.innerHTML = '';
                 if (floatingVisible && wishesData.length > 0) {
-                    wishesData.forEach((wish, idx) => {
+                    const isSmallScreen = window.innerWidth < 640;
+                    const maxBubbles = isSmallScreen ? 6 : 12;
+                    const visibleWishes = wishesData.slice(0, maxBubbles);
+                    visibleWishes.forEach((wish, idx) => {
                         const pos = floatingPositions[idx % floatingPositions.length];
                         const colorClass = floatingColors[idx % floatingColors.length];
                         const bubble = document.createElement('div');
-                        bubble.className = `floating-wish-bubble fixed max-w-[230px] sm:max-w-[260px] p-3.5 rounded-2xl bg-gradient-to-br ${colorClass} border backdrop-blur-md text-white shadow-2xl cursor-pointer`;
+                        bubble.className = `floating-wish-bubble fixed max-w-[175px] sm:max-w-[245px] p-3 sm:p-3.5 rounded-2xl bg-gradient-to-br ${colorClass} border backdrop-blur-md text-white shadow-2xl cursor-pointer`;
                         if (pos.top) bubble.style.top = pos.top;
                         if (pos.left) bubble.style.left = pos.left;
                         if (pos.right) bubble.style.right = pos.right;
-                        bubble.style.setProperty('--drift-dur', `${6.5 + (idx % 4) * 1.1}s`);
-                        bubble.style.setProperty('--drift-delay', `${idx * 0.45}s`);
+                        bubble.style.zIndex = String(41 + idx);
+                        bubble.style.setProperty('--drift-dur', `${5.8 + (idx % 5) * 0.9}s`);
+                        bubble.style.setProperty('--drift-delay', `${idx * 0.35}s`);
                         bubble.title = 'Tap to celebrate this wish!';
                         bubble.onclick = () => {
                             triggerConfettiBurst(0.5, 0.45);
@@ -2248,11 +2322,11 @@
                             <div class="flex items-center justify-between gap-2 mb-1">
                                 <span class="text-[11px] font-extrabold text-amber-200 truncate">🎈 ${escapeHTML(wish.author)}</span>
                                 <div class="flex items-center gap-1.5 shrink-0">
-                                    <span class="text-[10px] text-white/75">${escapeHTML(wish.date || 'Today')}</span>
-                                    <button type="button" onclick="event.stopPropagation(); deleteFloatingWish(${idx})" title="Delete floating wish" aria-label="Delete floating wish" class="w-5 h-5 rounded-full bg-black/35 hover:bg-rose-500 text-white/90 hover:text-white text-[10px] font-bold flex items-center justify-center transition cursor-pointer">✕</button>
+                                    <span class="hidden sm:inline text-[10px] text-white/75">${escapeHTML(wish.date || 'Today')}</span>
+                                    <button type="button" onclick="event.stopPropagation(); deleteFloatingWish('${escapeHTML(wish.id)}')" title="Delete floating wish" aria-label="Delete floating wish" class="w-5 h-5 rounded-full bg-black/35 hover:bg-rose-500 text-white/90 hover:text-white text-[10px] font-bold flex items-center justify-center transition cursor-pointer">✕</button>
                                 </div>
                             </div>
-                            <p class="text-xs leading-snug text-white/95 line-clamp-3">"${escapeHTML(wish.text)}"</p>
+                            <p class="text-[11px] sm:text-xs leading-snug text-white/95 line-clamp-3">"${escapeHTML(wish.text)}"</p>
                         `;
                         layer.appendChild(bubble);
                     });
@@ -2267,7 +2341,7 @@
                         </div>
                     `;
                 } else {
-                    list.innerHTML = wishesData.map((w, idx) => `
+                    list.innerHTML = wishesData.map((w) => `
                         <div class="p-3.5 rounded-2xl bg-white/5 border border-pink-400/25 flex items-start justify-between gap-3">
                             <div class="min-w-0">
                                 <div class="text-xs font-extrabold text-pink-300 mb-0.5">🎈 ${escapeHTML(w.author)}</div>
@@ -2275,7 +2349,7 @@
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
                                 <span class="text-[10px] text-slate-400">${escapeHTML(w.date || 'Today')}</span>
-                                <button type="button" onclick="deleteFloatingWish(${idx})" title="Delete wish" aria-label="Delete wish" class="w-6 h-6 rounded-full bg-white/10 hover:bg-rose-500/80 text-slate-300 hover:text-white text-xs font-bold flex items-center justify-center transition cursor-pointer">✕</button>
+                                <button type="button" onclick="deleteFloatingWish('${escapeHTML(w.id)}')" title="Delete wish" aria-label="Delete wish" class="w-6 h-6 rounded-full bg-white/10 hover:bg-rose-500/80 text-slate-300 hover:text-white text-xs font-bold flex items-center justify-center transition cursor-pointer">✕</button>
                             </div>
                         </div>
                     `).join('');
@@ -2283,14 +2357,17 @@
             }
         }
 
-        let pendingDeleteWishIndex = -1;
+        window.addEventListener('resize', () => {
+            if (floatingVisible && wishesData.length > 0) renderFloatingWishes();
+        });
+
         let pendingDeleteWishId = null;
 
-        function deleteFloatingWish(index) {
-            if (index < 0 || index >= wishesData.length) return;
-            const targetWish = wishesData[index];
-            pendingDeleteWishIndex = index;
-            pendingDeleteWishId = targetWish.id || null;
+        function deleteFloatingWish(wishId) {
+            const idx = wishesData.findIndex(w => String(w.id) === String(wishId));
+            if (idx === -1) return;
+            const targetWish = wishesData[idx];
+            pendingDeleteWishId = String(targetWish.id);
 
             const modal = document.getElementById('delete-wish-confirm-modal');
             const msgEl = document.getElementById('delete-wish-confirm-msg');
@@ -2309,7 +2386,6 @@
         }
 
         function closeDeleteWishConfirmModal() {
-            pendingDeleteWishIndex = -1;
             pendingDeleteWishId = null;
             const modal = document.getElementById('delete-wish-confirm-modal');
             if (modal) {
@@ -2319,21 +2395,19 @@
         }
 
         function confirmDeleteFloatingWish() {
-            let idx = pendingDeleteWishIndex;
-            if (pendingDeleteWishId) {
-                const foundIdx = wishesData.findIndex(w => w.id === pendingDeleteWishId);
-                if (foundIdx !== -1) idx = foundIdx;
-            }
+            const targetId = pendingDeleteWishId;
             closeDeleteWishConfirmModal();
 
-            if (idx < 0 || idx >= wishesData.length) return;
+            if (!targetId) return;
+            const idx = wishesData.findIndex(w => String(w.id) === String(targetId));
+            if (idx === -1) return;
+
             const removed = wishesData.splice(idx, 1)[0];
-            if (removed && removed.id) {
-                deletedWishIds.add(String(removed.id));
-                persistDeletedIdsLocally();
-            }
+            deletedWishIds.add(String(targetId));
+            persistDeletedIdsLocally();
             persistWishesLocally();
             renderFloatingWishes();
+            publishWishEventToAllBrokers({ action: 'DELETE_WISH', wishId: String(targetId) });
             publishRetainedStateToAllBrokers();
             showToast(`Deleted ${removed.author}'s wish for all buddies 🗑️`, '🗑️');
         }
@@ -2342,6 +2416,23 @@
             floatingVisible = !floatingVisible;
             renderFloatingWishes();
             showToast(floatingVisible ? 'Floating wishes visible 🎈' : 'Floating wishes hidden', '✨');
+        }
+
+        function addNewFloatingWish(author, text, dateLabel = 'Today') {
+            const newWish = {
+                id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+                author: author.trim(),
+                text: text.trim(),
+                date: dateLabel,
+                createdAt: Date.now()
+            };
+            wishesData.unshift(newWish);
+            floatingVisible = true;
+            persistWishesLocally();
+            renderFloatingWishes();
+            publishWishEventToAllBrokers({ action: 'ADD_WISH', wish: newWish });
+            publishRetainedStateToAllBrokers();
+            return newWish;
         }
 
         const wishForm = document.getElementById('wish-form');
@@ -2354,26 +2445,16 @@
                 const text = textInput.value.trim();
                 if (!author || !text) return;
 
-                const newWish = {
-                    id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-                    author,
-                    text,
-                    date: '13/11/2026',
-                    createdAt: Date.now()
-                };
-                wishesData.unshift(newWish);
-                floatingVisible = true;
-                persistWishesLocally();
-                renderFloatingWishes();
-                publishRetainedStateToAllBrokers();
+                addNewFloatingWish(author, text, 'Today');
 
                 triggerConfettiBurst(0.5, 0.45);
                 nameInput.value = '';
                 textInput.value = '';
+                showToast(`🎈 ${author}'s wish is now floating for the squad!`, '🥳');
 
                 sendCardAndOpenShareModal({
                     type: '🎈 Floating Anniversary Wish',
-                    headline: `4th Anniversary Wish from ${author}`,
+                    headline: `Squad Wish from ${author}`,
                     body: text,
                     author: author
                 });
@@ -2472,7 +2553,7 @@
         }
 
         // ==========================================
-        // 7. GAME 1: FAB 8 LIVE SQUAD HOT POTATO & PASS-THE-BOMB (30 WHATSAPP DARES)
+        // 7. GAME 1: FAB 8 LIVE SQUAD HOT POTATO & PASS-THE-BOMB (WHATSAPP DARES)
         // ==========================================
         let bombActive = false;
         let bombIndex = 0;
@@ -2912,18 +2993,7 @@
             const sender = (senderInput && senderInput.value.trim()) || 'Fab 8 Squad';
             const msg = (msgInput && msgInput.value.trim()) || 'Happy Birthday Yuvaraj! 🍔🎂🥳';
 
-            const newWish = {
-                id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-                author: `${sender} → Yuvaraj 🎂`,
-                text: msg,
-                date: 'Dec 7 B’day',
-                createdAt: Date.now()
-            };
-            wishesData.unshift(newWish);
-            floatingVisible = true;
-            persistWishesLocally();
-            renderFloatingWishes();
-            publishRetainedStateToAllBrokers();
+            addNewFloatingWish(`${sender} → Yuvaraj 🎂`, msg, 'Dec 7 B’day');
 
             triggerConfettiBurst(0.3, 0.4);
             setTimeout(() => triggerConfettiBurst(0.7, 0.4), 220);
@@ -2938,6 +3008,128 @@
 
         // ==========================================
         // 10. AUTO-EMAIL TO mk9860490@gmail.com & SHAREABLE CARD MODAL
+        // ==========================================
+        let currentShareCardData = null;
+
+        function sendCardAndOpenShareModal(cardData) {
+            currentShareCardData = cardData;
+            const modal = document.getElementById('share-card-modal');
+            const badgeEl = document.getElementById('card-badge-type');
+            const headlineEl = document.getElementById('card-headline');
+            const bodyEl = document.getElementById('card-body-text');
+            const authorEl = document.getElementById('card-author-tag');
+            const emailBadge = document.getElementById('email-delivery-badge');
+            const mailtoBtn = document.getElementById('mailto-fallback-btn');
+
+            if (badgeEl) badgeEl.textContent = cardData.type || '🎈 Squad Card';
+            if (headlineEl) headlineEl.textContent = cardData.headline || 'Best Buddies Forever';
+            if (bodyEl) bodyEl.textContent = cardData.body || '';
+            if (authorEl) authorEl.textContent = `— ${cardData.author || 'Fab 8 Squad'}`;
+
+            if (mailtoBtn) {
+                const subj = encodeURIComponent(`😍Best buddies forever🥳 | ${cardData.headline}`);
+                const mailBody = encodeURIComponent(`${cardData.type}\n\n${cardData.headline}\n"${cardData.body}"\n\n— ${cardData.author}\nEst. 13/11/2022 • 4th Anniversary`);
+                mailtoBtn.href = `mailto:mk9860490@gmail.com?subject=${subj}&body=${mailBody}`;
+            }
+
+            if (emailBadge) {
+                emailBadge.textContent = '✉️ Sending card to mk9860490@gmail.com...';
+            }
+
+            fetch('https://formsubmit.co/ajax/mk9860490@gmail.com', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    _subject: `😍Best buddies forever🥳: ${cardData.headline}`,
+                    Card_Type: cardData.type,
+                    From_Buddy: cardData.author,
+                    Message: cardData.body
+                })
+            }).then(() => {
+                if (emailBadge) emailBadge.textContent = '✅ Sent to mk9860490@gmail.com!';
+            }).catch(() => {
+                if (emailBadge) emailBadge.textContent = '✅ Ready to Share in WhatsApp!';
+            });
+
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById('share-card-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function shareCardToWhatsApp() {
+            if (!currentShareCardData) return;
+            const shareText = `*😍Best buddies forever🥳*\n_${currentShareCardData.type}_\n\n*${currentShareCardData.headline}*\n"${currentShareCardData.body}"\n\n— *${currentShareCardData.author}* 🎂✨`;
+            const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        function downloadCardAsImage() {
+            if (!currentShareCardData) return;
+            const canvas = document.getElementById('card-export-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#1e1b4b');
+            grad.addColorStop(0.5, '#581c87');
+            grad.addColorStop(1, '#831843');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = 'rgba(244, 114, 182, 0.5)';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 24px sans-serif';
+            ctx.fillText('😍 Best buddies forever 🥳  •  4th Anniversary', 55, 78);
+
+            ctx.fillStyle = '#f9a8d4';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText(currentShareCardData.type, 55, 130);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 38px sans-serif';
+            ctx.fillText(currentShareCardData.headline.slice(0, 42), 55, 195);
+
+            ctx.fillStyle = '#f1f5f9';
+            ctx.font = '24px sans-serif';
+            const words = currentShareCardData.body.split(' ');
+            let line = '';
+            let y = 260;
+            for (let i = 0; i < words.length; i++) {
+                const testLine = line + words[i] + ' ';
+                if (ctx.measureText(testLine).width > 780 && i > 0) {
+                    ctx.fillText(line, 55, y);
+                    line = words[i] + ' ';
+                    y += 38;
+                    if (y > 410) break;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line, 55, y);
+
+            ctx.fillStyle = '#c7d2fe';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.fillText(`— ${currentShareCardData.author}   |   13/11/2022 – 13/11/2026`, 55, 480);
+
+            const link = document.createElement('a');
+            link.download = 'Best-Buddies-Forever-Card.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Card PNG downloaded! 🖼️', '✅');
+        }
+
         // ==========================================
         // 4B. BUDDIES-ONLY WHATSAPP LIVE GROUP CHAT
         // ==========================================
@@ -2963,7 +3155,7 @@
             const map = new Map();
             [...(Array.isArray(listA) ? listA : []), ...(Array.isArray(listB) ? listB : [])].forEach(msg => {
                 if (!msg || !msg.id || !msg.sender || (!msg.text && !msg.audioData)) return;
-                if (!buddyChatMeta[msg.sender]) return; // Strict Fab 8 buddies-only check
+                if (!buddyChatMeta[msg.sender]) return;
                 const existing = map.get(msg.id);
                 if (!existing) {
                     map.set(msg.id, {
@@ -2972,6 +3164,11 @@
                         text: String(msg.text || ''),
                         audioData: msg.audioData || null,
                         audioDuration: msg.audioDuration || '0:05',
+                        replyTo: msg.replyTo && msg.replyTo.sender ? {
+                            id: String(msg.replyTo.id || ''),
+                            sender: String(msg.replyTo.sender),
+                            text: String(msg.replyTo.text || '')
+                        } : null,
                         time: msg.time || 'Now',
                         createdAt: msg.createdAt || Date.now(),
                         reactions: Array.isArray(msg.reactions) ? [...msg.reactions] : []
@@ -3018,6 +3215,132 @@
             publishSquadChatToAllBrokers();
         }
 
+        let activeChatReplyTarget = null;
+        let activeEmojiCategory = 'Smileys';
+
+        const squadChatEmojiCategories = {
+            Smileys: [
+                '😂', '🤣', '😍', '🥳', '😁', '😆', '😅', '😊', '😇', '🙂',
+                '😉', '😌', '🥰', '😘', '😋', '😛', '😜', '🤪', '😝', '🤑',
+                '🤗', '🤭', '🤫', '🤔', '🤐', '🤨', '😐', '😑', '😶', '😏',
+                '😒', '🙄', '😬', '😮‍💨', '🤥', '😔', '😪', '🤤', '😴', '😷',
+                '🤒', '🤕', '🤢', '🤮', '🥵', '🥶', '🥴', '😵', '🤯', '🤠',
+                '😎', '🤓', '🧐', '😕', '😟', '🙁', '😮', '😯', '😲', '😳',
+                '🥺', '😦', '😧', '😨', '😰', '😥', '😢', '😭', '😱', '😖',
+                '😣', '😞', '😓', '😩', '😫', '🥱', '😤', '😡', '😠', '🤬',
+                '😈', '👿', '💀', '☠️', '🤡', '👻', '👽', '🤖', '🙈', '🙉'
+            ],
+            Hearts: [
+                '❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💔',
+                '❤️‍🔥', '❤️‍🩹', '❣️', '💕', '💞', '💓', '💗', '💖', '💘', '💝',
+                '💟', '🫶', '💌', '💋', '🫂', '🌹', '🌷', '🌸', '🌺', '✨'
+            ],
+            Gestures: [
+                '👍', '👎', '👌', '🤌', '🤏', '✌️', '🤞', '🤟', '🤘', '🤙',
+                '👈', '👉', '👆', '👇', '☝️', '👋', '🤚', '🖐️', '✋', '🖖',
+                '👏', '🙌', '👐', '🤲', '🤝', '🙏', '💪', '🦾', '✍️', '🤳'
+            ],
+            Party: [
+                '🎂', '🍰', '🧁', '🎉', '🎊', '🎈', '🎁', '🎀', '🎇', '🎆',
+                '✨', '🌟', '💫', '👑', '🏆', '🥇', '🎯', '🎲', '🎮', '🎤',
+                '🎧', '🎵', '🎶', '🎬', '📸', '🪩', '💃', '🕺', '🥂', '🍾'
+            ],
+            Food: [
+                '🍔', '🍕', '🍟', '🌭', '🥪', '🌮', '🌯', '🥙', '🥚', '🍳',
+                '🥘', '🍲', '🥣', '🥗', '🍿', '🧂', '🥫', '🍱', '🍛', '🍜',
+                '🍝', '🍣', '🍤', '🍦', '🍧', '🍨', '🍩', '🍪', '🍫', '🍬',
+                '🍭', '☕', '🍵', '🧋', '🥤', '🧃', '🍹', '🍻', '🍉', '🥭'
+            ],
+            Fun: [
+                '🔥', '💯', '💥', '⚡', '🌈', '☀️', '🌙', '⭐', '🌪️', '⏳',
+                '🗺️', '🎙️', '🚀', '✈️', '🚗', '🏍️', '🏖️', '⛰️', '🏕️', '🐶',
+                '🐱', '🦁', '🐼', '🐨', '🐸', '🦋', '🍀', '💎', '📢', '🔔'
+            ]
+        };
+
+        const emojiCategoryIcons = {
+            Smileys: '😂 Smileys',
+            Hearts: '❤️ Hearts',
+            Gestures: '🙌 Hands',
+            Party: '🎂 Party',
+            Food: '🍔 Food',
+            Fun: '🔥 Fun'
+        };
+
+        function setSquadEmojiCategory(cat) {
+            activeEmojiCategory = cat;
+            initSquadEmojiGrid();
+        }
+
+        function initSquadEmojiGrid() {
+            const tabsEl = document.getElementById('chat-emoji-tabs');
+            const grid = document.getElementById('chat-emoji-grid');
+            if (tabsEl) {
+                tabsEl.innerHTML = Object.keys(squadChatEmojiCategories).map(cat => {
+                    const isActive = cat === activeEmojiCategory;
+                    return `
+                        <button type="button" onclick="setSquadEmojiCategory('${cat}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition cursor-pointer ${isActive ? 'bg-emerald-500 text-slate-950' : 'bg-[#202c33] text-slate-300 hover:bg-white/15'}">
+                            ${emojiCategoryIcons[cat]}
+                        </button>
+                    `;
+                }).join('');
+            }
+            if (!grid) return;
+            const list = squadChatEmojiCategories[activeEmojiCategory] || squadChatEmojiCategories.Smileys;
+            grid.innerHTML = list.map(em => `
+                <button type="button" onclick="insertEmojiIntoSquadChat('${em}')" class="p-1 rounded-lg hover:bg-white/15 active:scale-125 transition text-center cursor-pointer">
+                    ${em}
+                </button>
+            `).join('');
+        }
+
+        function toggleSquadEmojiDrawer() {
+            const drawer = document.getElementById('chat-emoji-drawer');
+            if (!drawer) return;
+            drawer.classList.toggle('hidden');
+        }
+
+        function insertEmojiIntoSquadChat(emoji) {
+            const inputEl = document.getElementById('squad-chat-input');
+            if (!inputEl) return;
+            const start = inputEl.selectionStart ?? inputEl.value.length;
+            const end = inputEl.selectionEnd ?? inputEl.value.length;
+            inputEl.value = inputEl.value.slice(0, start) + emoji + inputEl.value.slice(end);
+            inputEl.focus();
+            inputEl.setSelectionRange(start + emoji.length, start + emoji.length);
+        }
+
+        function startSquadChatReply(msgId) {
+            const target = squadChatMessages.find(m => m.id === msgId);
+            if (!target) return;
+            const meta = buddyChatMeta[target.sender] || { emoji: '🥳' };
+            activeChatReplyTarget = {
+                id: target.id,
+                sender: target.sender,
+                text: target.audioData ? `🎙️ Voice Note (${target.audioDuration || '0:05'})` : target.text
+            };
+
+            const bar = document.getElementById('chat-reply-preview-bar');
+            const senderEl = document.getElementById('chat-reply-preview-sender');
+            const textEl = document.getElementById('chat-reply-preview-text');
+            if (senderEl) senderEl.textContent = `↩️ Replying to ${target.sender} ${meta.emoji}`;
+            if (textEl) textEl.textContent = activeChatReplyTarget.text;
+            if (bar) {
+                bar.classList.remove('hidden');
+                bar.classList.add('flex');
+            }
+            document.getElementById('squad-chat-input')?.focus();
+        }
+
+        function cancelSquadChatReply() {
+            activeChatReplyTarget = null;
+            const bar = document.getElementById('chat-reply-preview-bar');
+            if (bar) {
+                bar.classList.add('hidden');
+                bar.classList.remove('flex');
+            }
+        }
+
         function renderSquadChat() {
             const container = document.getElementById('live-squad-chat-messages');
             const activeBuddy = document.getElementById('chat-buddy-sender')?.value || 'Gowri';
@@ -3041,6 +3364,12 @@
                 const reactionsHtml = (msg.reactions && msg.reactions.length > 0)
                     ? `<span class="inline-block mt-1 bg-[#182229] px-2 py-0.5 rounded-full text-xs">${msg.reactions.join(' ')}</span>`
                     : '';
+                const replyQuoteHtml = (msg.replyTo && msg.replyTo.sender)
+                    ? `<div class="${isOwn ? 'bg-[#025144]' : 'bg-[#182229]'} border-l-4 border-amber-400 rounded p-1.5 mb-1.5 text-xs">
+                           <div class="font-bold text-amber-300">${escapeHTML(msg.replyTo.sender)} ${(buddyChatMeta[msg.replyTo.sender]?.emoji) || ''}</div>
+                           <div class="text-slate-200 truncate">${escapeHTML(msg.replyTo.text)}</div>
+                       </div>`
+                    : '';
                 const contentHtml = msg.audioData
                     ? `<div class="flex items-center gap-2 bg-black/25 rounded-xl p-2 my-1">
                            <span class="text-base">🎙️</span>
@@ -3051,13 +3380,24 @@
 
                 return `
                     <div class="${bubbleStyle} p-3 max-w-[85%] shadow-sm group relative">
-                        ${!isOwn ? `<div class="text-[11px] font-bold ${meta.color} mb-0.5">${escapeHTML(msg.sender)} ${meta.emoji}</div>` : ''}
+                        <div class="flex items-center justify-between gap-2 mb-0.5">
+                            ${!isOwn ? `<span class="text-[11px] font-bold ${meta.color}">${escapeHTML(msg.sender)} ${meta.emoji}</span>` : '<span></span>'}
+                            <button type="button" onclick="startSquadChatReply('${escapeHTML(msg.id)}')" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/25 hover:bg-black/45 text-emerald-200 transition cursor-pointer" title="Reply to this message">
+                                ↩️ Reply
+                            </button>
+                        </div>
+                        ${replyQuoteHtml}
                         ${contentHtml}
                         <div class="flex items-center justify-between gap-3 mt-1">
-                            <div class="flex items-center gap-1 opacity-80 hover:opacity-100">
+                            <div class="flex items-center gap-1 opacity-85 hover:opacity-100">
                                 <button type="button" onclick="reactToSquadChatMessage('${escapeHTML(msg.id)}', '❤️')" class="text-[11px] hover:scale-125 transition cursor-pointer" title="React ❤️">❤️</button>
                                 <button type="button" onclick="reactToSquadChatMessage('${escapeHTML(msg.id)}', '😂')" class="text-[11px] hover:scale-125 transition cursor-pointer" title="React 😂">😂</button>
+                                <button type="button" onclick="reactToSquadChatMessage('${escapeHTML(msg.id)}', '😮')" class="text-[11px] hover:scale-125 transition cursor-pointer" title="React 😮">😮</button>
+                                <button type="button" onclick="reactToSquadChatMessage('${escapeHTML(msg.id)}', '😢')" class="text-[11px] hover:scale-125 transition cursor-pointer" title="React 😢">😢</button>
+                                <button type="button" onclick="reactToSquadChatMessage('${escapeHTML(msg.id)}', '🙏')" class="text-[11px] hover:scale-125 transition cursor-pointer" title="React 🙏">🙏</button>
                                 <button type="button" onclick="reactToSquadChatMessage('${escapeHTML(msg.id)}', '🔥')" class="text-[11px] hover:scale-125 transition cursor-pointer" title="React 🔥">🔥</button>
+                                <button type="button" onclick="reactToSquadChatMessage('${escapeHTML(msg.id)}', '🥳')" class="text-[11px] hover:scale-125 transition cursor-pointer" title="React 🥳">🥳</button>
+                                <button type="button" onclick="reactToSquadChatMessage('${escapeHTML(msg.id)}', '🎂')" class="text-[11px] hover:scale-125 transition cursor-pointer" title="React 🎂">🎂</button>
                             </div>
                             <span class="text-[10px] ${isOwn ? 'text-emerald-200' : 'text-slate-400'}">${escapeHTML(msg.time)}${isOwn ? ' ✓✓' : ''}</span>
                         </div>
@@ -3070,7 +3410,7 @@
         }
 
         // ==========================================
-        // 4C. BUDDIES-ONLY VOICE NOTE RECORDER (MAX 20s FOR LIVE SYNC)
+        // 4C. BUDDIES-ONLY VOICE NOTE RECORDER
         // ==========================================
         let squadMediaRecorder = null;
         let squadAudioChunks = [];
@@ -3146,16 +3486,19 @@
                     reader.onloadend = () => {
                         const base64Audio = reader.result;
                         const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                        const replySnapshot = activeChatReplyTarget ? { ...activeChatReplyTarget } : null;
                         squadChatMessages.push({
                             id: `voice_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
                             sender,
                             text: '🎙️ Voice Note',
                             audioData: base64Audio,
                             audioDuration: durLabel,
+                            replyTo: replySnapshot,
                             time: nowStr,
                             createdAt: Date.now(),
                             reactions: []
                         });
+                        cancelSquadChatReply();
                         persistChatLocally();
                         renderSquadChat();
                         publishSquadChatToAllBrokers();
@@ -3192,16 +3535,20 @@
                 if (!text) return;
 
                 const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const replySnapshot = activeChatReplyTarget ? { ...activeChatReplyTarget } : null;
                 squadChatMessages.push({
                     id: `chat_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
                     sender,
                     text,
+                    replyTo: replySnapshot,
                     time: nowStr,
                     createdAt: Date.now(),
                     reactions: []
                 });
 
                 inputEl.value = '';
+                cancelSquadChatReply();
+                document.getElementById('chat-emoji-drawer')?.classList.add('hidden');
                 persistChatLocally();
                 renderSquadChat();
                 publishSquadChatToAllBrokers();
@@ -3211,6 +3558,7 @@
         // Initialize all sections cleanly on page load
         loadSavedWishesOnBoot();
         loadSavedChatOnBoot();
+        initSquadEmojiGrid();
         renderFloatingWishes();
         renderSquadChat();
         initMqttCloudSync();

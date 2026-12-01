@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>😍Best buddies forever🥳</title>
+    <title>😍Best buddies forever🥳 | 4th Anniversary Surprise</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- MQTT over WebSockets for Real-Time Cross-Device Floating Wishes, Birthdays & Global Delete Sync -->
@@ -403,6 +403,10 @@
                 <a href="#party-zone" class="hover:text-cyan-300 transition">Games & Cake</a>
             </div>
             <div class="flex items-center gap-2">
+                <button id="squad-notif-toggle-btn" onclick="toggleSquadNotifications()" class="px-3 py-2 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-bold transition cursor-pointer flex items-center gap-1.5" title="Enable/Disable real-time message alerts & sound">
+                    <span id="squad-notif-icon">🔔</span>
+                    <span id="squad-notif-label" class="hidden sm:inline">Alerts</span>
+                </button>
                 <button onclick="openBirthdayCalendarViewModal()" class="px-3 py-2 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-200 text-xs font-bold transition cursor-pointer" title="View all 8 locked buddy birthday dates">
                     🎂 Birthdays
                 </button>
@@ -519,14 +523,13 @@
                     <h2 id="bday-spotlight-title" class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">
                         Advance Happy Birthday, <span class="text-amber-300">Yuvaraj 🍔🎂</span>!
                     </h2>
-                    <p id="bday-spotlight-desc" class="text-sm sm:text-base text-slate-200 leading-relaxed mb-5">
-                        To our legendary <strong>Food Critic</strong> who keeps the best vibes rolling in <strong>😍Best buddies forever🥳</strong> — wishing you a blockbuster celebration on <strong>7 December</strong>! 🎉
+                    <p id="bday-spotlight-desc" class="text-sm sm:text-base text-slate-200 leading-relaxed mb-4">
+                        To our legendary <strong>Food critic</strong> who keeps the best vibes rolling in <strong>😍Best buddies forever🥳</strong> — wishing you an unforgettable celebration on <strong>7 December</strong> and a year filled with happiness &amp; treats with the Fab 8! 🎉
                     </p>
-
-                    <div class="flex flex-col sm:flex-row gap-2.5">
-                        <input type="text" id="spotlight-bday-sender" placeholder="Your Name (e.g. Gowri / Sai / Mohan)" class="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
-                        <input type="text" id="spotlight-bday-msg" value="Happy Birthday Yuvaraj bhai! 🍔🎂 Wishing our Food Critic an epic December 7th & a year full of treats! 🥳" class="flex-1 px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
-                        <button type="button" onclick="sendSpotlightBirthdayWish()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-pink-500 hover:opacity-95 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg whitespace-nowrap cursor-pointer">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <input type="text" id="spotlight-bday-sender" placeholder="Your Name (e.g. Gowri)" class="px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 sm:w-44">
+                        <input type="text" id="spotlight-bday-msg" value="Advance Happy Birthday Yuvaraj! 🍔🎂 Wishing our Food critic an epic 7 December &amp; a year full of happiness &amp; treats! 🥳" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <button type="button" onclick="sendSpotlightBirthdayWish()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg hover:scale-105 transition cursor-pointer shrink-0">
                             🎂 Blast B'day Wish!
                         </button>
                     </div>
@@ -1063,11 +1066,21 @@
                 </div>
 
                 <div class="rounded-3xl overflow-hidden shadow-2xl border border-emerald-500/25 bg-[#0b141a]">
-                    <div class="bg-[#202c33] text-white px-5 py-3 flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-pink-500 to-amber-400 flex items-center justify-center text-base font-bold">😍</div>
-                        <div class="min-w-0">
-                            <div class="font-bold text-sm truncate">😍Best buddies forever🥳</div>
-                            <div class="text-[11px] text-slate-300 truncate">Gowri, Sai, Shashi, Gopi, Alisha, Mohan, Minni, Yuvaraj</div>
+                    <div class="bg-[#202c33] text-white px-5 py-3 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-pink-500 to-amber-400 flex items-center justify-center text-base font-bold shrink-0">😍</div>
+                            <div class="min-w-0">
+                                <div class="font-bold text-sm truncate">😍Best buddies forever🥳</div>
+                                <div class="text-[11px] text-slate-300 truncate">Gowri, Sai, Shashi, Gopi, Alisha, Mohan, Minni, Yuvaraj</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="sendTestSquadNotification()" class="px-2.5 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/40 text-amber-200 text-[11px] font-bold transition cursor-pointer" title="Test sound & popup notification now">
+                                🔊 Test
+                            </button>
+                            <button type="button" onclick="toggleSquadNotifications()" id="chat-header-notif-btn" class="px-2.5 py-1 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold transition cursor-pointer">
+                                🔔 Notify Me
+                            </button>
                         </div>
                     </div>
 
@@ -2231,23 +2244,15 @@
         const DELETED_IDS_LOCAL_KEY = 'bbf_fab8_deleted_wish_ids_v2';
         const SQUAD_CHAT_LOCAL_KEY = 'bbf_fab8_live_chat_v1';
         const SQUAD_CHAT_DELETED_FOR_ME_KEY = 'bbf_fab8_chat_deleted_for_me_v1';
+        const SQUAD_NOTIF_PREF_KEY = 'bbf_fab8_notif_enabled_v1';
         const MQTT_RETAINED_TOPIC = 'best-buddies-forever-fab8-2022/retained-wishes-v5';
         const MQTT_WISH_EVENTS_TOPIC = 'best-buddies-forever-fab8-2022/wish-events-v5';
         const MQTT_CHAT_TOPIC = 'best-buddies-forever-fab8-2022/retained-chat-v1';
+        const MQTT_CHAT_EVENTS_TOPIC = 'best-buddies-forever-fab8-2022/chat-events-v1';
         const MQTT_BROKERS = [
             { name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
             { name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' }
         ];
-
-        let wishesData = [];
-        let deletedWishIds = new Set();
-        let squadChatMessages = [];
-        let deletedChatForMeIds = new Set();
-        let floatingVisible = true;
-        let mqttClients = [];
-        let squadBroadcast = null;
-        let chatBroadcast = null;
-        let hasReceivedCloudState = false;
 
         const buddyChatMeta = {
             Gowri: { emoji: '🌪️', color: 'text-pink-400' },
@@ -2260,47 +2265,100 @@
             Yuvaraj: { emoji: '🍔', color: 'text-orange-400' }
         };
 
-        try {
-            if ('BroadcastChannel' in window) {
-                squadBroadcast = new BroadcastChannel('bbf_fab8_wishes_channel_v2');
-                squadBroadcast.onmessage = (ev) => {
-                    if (ev.data && Array.isArray(ev.data.wishes)) {
-                        if (Array.isArray(ev.data.deletedIds)) {
-                            ev.data.deletedIds.forEach(id => deletedWishIds.add(String(id)));
-                            persistDeletedIdsLocally();
-                        }
-                        wishesData = mergeWishesLists(ev.data.wishes, wishesData);
-                        persistWishesLocally();
-                        renderFloatingWishes();
-                    }
-                };
+        let wishesData = [];
+        let deletedWishIds = new Set();
+        let floatingVisible = true;
+        let mqttClients = [];
+        let hasReceivedCloudState = false;
+        let squadChatMessages = [];
+        let deletedChatForMeIds = new Set();
 
-                chatBroadcast = new BroadcastChannel('bbf_fab8_chat_channel');
-                chatBroadcast.onmessage = (ev) => {
-                    if (ev.data && Array.isArray(ev.data.messages)) {
-                        squadChatMessages = mergeChatLists(ev.data.messages, squadChatMessages);
-                        persistChatLocally();
-                        renderSquadChat();
-                    }
-                };
-            }
-        } catch (e) {}
+        const squadBroadcast = ('BroadcastChannel' in window) ? new BroadcastChannel('bbf_wishes_sync_v5') : null;
+        const chatBroadcast = ('BroadcastChannel' in window) ? new BroadcastChannel('bbf_chat_sync_v1') : null;
 
-        // Also sync across tabs via localStorage storage event
-        window.addEventListener('storage', (ev) => {
-            if (ev.key === WISHES_LOCAL_KEY || ev.key === DELETED_IDS_LOCAL_KEY) {
-                loadSavedWishesOnBoot();
+        if (squadBroadcast) {
+            squadBroadcast.onmessage = (ev) => {
+                const data = ev.data;
+                if (!data) return;
+                if (Array.isArray(data.deletedIds)) {
+                    data.deletedIds.forEach(id => deletedWishIds.add(String(id)));
+                    persistDeletedIdsLocally();
+                }
+                if (Array.isArray(data.wishes)) {
+                    wishesData = mergeWishesLists(data.wishes, wishesData);
+                    persistWishesLocally();
+                    renderFloatingWishes();
+                }
+            };
+        }
+
+        if (chatBroadcast) {
+            chatBroadcast.onmessage = (ev) => {
+                const data = ev.data;
+                if (!data) return;
+                if (data.newMsg && data.newMsg.id && !knownChatMsgIds.has(String(data.newMsg.id))) {
+                    knownChatMsgIds.add(String(data.newMsg.id));
+                    const meta = buddyChatMeta[data.newMsg.sender] || { emoji: '🥳' };
+                    const preview = data.newMsg.audioData
+                        ? `🎙️ Sent a Voice Note (${data.newMsg.audioDuration || '0:05'})`
+                        : data.newMsg.text;
+                    triggerIncomingSquadAlert(
+                        `💬 ${data.newMsg.sender} ${meta.emoji} • Best buddies forever`,
+                        preview,
+                        `chat_${data.newMsg.id}`
+                    );
+                }
+                if (Array.isArray(data.messages)) {
+                    squadChatMessages = mergeChatLists(data.messages, squadChatMessages);
+                    squadChatMessages.forEach(m => knownChatMsgIds.add(String(m.id)));
+                    persistChatLocally();
+                    renderSquadChat();
+                }
+            };
+        }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === DELETED_IDS_LOCAL_KEY && e.newValue) {
+                try {
+                    JSON.parse(e.newValue).forEach(id => deletedWishIds.add(String(id)));
+                } catch (err) {}
+                wishesData = wishesData.filter(w => !deletedWishIds.has(String(w.id)));
                 renderFloatingWishes();
-            }
-            if (ev.key === SQUAD_CHAT_LOCAL_KEY || ev.key === SQUAD_CHAT_DELETED_FOR_ME_KEY) {
-                loadSavedChatOnBoot();
-                renderSquadChat();
-            }
-            if (ev.key === BIRTHDAYS_LOCAL_KEY) {
-                loadSavedBirthdaysOnBoot();
-                updateAutoBirthdayUI();
+            } else if (e.key === WISHES_LOCAL_KEY && e.newValue) {
+                try {
+                    wishesData = mergeWishesLists(JSON.parse(e.newValue), wishesData);
+                    renderFloatingWishes();
+                } catch (err) {}
+            } else if (e.key === SQUAD_CHAT_LOCAL_KEY && e.newValue) {
+                try {
+                    const incoming = JSON.parse(e.newValue);
+                    if (Array.isArray(incoming)) {
+                        const brandNew = incoming.filter(m => m && m.id && !knownChatMsgIds.has(String(m.id)) && !m.deletedForEveryone);
+                        squadChatMessages = mergeChatLists(incoming, squadChatMessages);
+                        squadChatMessages.forEach(m => knownChatMsgIds.add(String(m.id)));
+                        renderSquadChat();
+                        if (brandNew.length > 0) {
+                            const latest = brandNew[brandNew.length - 1];
+                            const meta = buddyChatMeta[latest.sender] || { emoji: '🥳' };
+                            const preview = latest.audioData ? `🎙️ Sent a Voice Note (${latest.audioDuration || '0:05'})` : latest.text;
+                            triggerIncomingSquadAlert(`💬 ${latest.sender} ${meta.emoji} • Best buddies forever`, preview, `chat_${latest.id}`);
+                        }
+                    }
+                } catch (err) {}
             }
         });
+
+        function persistWishesLocally() {
+            try {
+                localStorage.setItem(WISHES_LOCAL_KEY, JSON.stringify(wishesData.slice(0, 60)));
+            } catch (e) {}
+        }
+
+        function persistDeletedIdsLocally() {
+            try {
+                localStorage.setItem(DELETED_IDS_LOCAL_KEY, JSON.stringify(Array.from(deletedWishIds)));
+            } catch (e) {}
+        }
 
         function loadSavedWishesOnBoot() {
             try {
@@ -2314,9 +2372,9 @@
             } catch (e) {}
 
             try {
-                const raw = localStorage.getItem(WISHES_LOCAL_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
+                const rawWishes = localStorage.getItem(WISHES_LOCAL_KEY);
+                if (rawWishes) {
+                    const parsed = JSON.parse(rawWishes);
                     if (Array.isArray(parsed)) {
                         wishesData = mergeWishesLists(parsed, []);
                     }
@@ -2324,46 +2382,243 @@
             } catch (e) {}
 
             try {
-                if (window.location.hash && window.location.hash.startsWith('#wishes=')) {
-                    const b64 = decodeURIComponent(window.location.hash.slice('#wishes='.length));
-                    const jsonStr = decodeURIComponent(escape(atob(b64)));
-                    const hashWishes = JSON.parse(jsonStr);
-                    if (Array.isArray(hashWishes)) {
-                        wishesData = mergeWishesLists(hashWishes, wishesData);
+                const hash = window.location.hash || '';
+                if (hash.startsWith('#wishes=')) {
+                    const encoded = decodeURIComponent(hash.slice('#wishes='.length));
+                    const sharedList = JSON.parse(atob(encoded));
+                    if (Array.isArray(sharedList)) {
+                        wishesData = mergeWishesLists(sharedList, wishesData);
                         persistWishesLocally();
                     }
                 }
             } catch (e) {}
         }
 
-        function persistWishesLocally() {
-            try {
-                localStorage.setItem(WISHES_LOCAL_KEY, JSON.stringify(wishesData));
-            } catch (e) {}
-        }
-
-        function persistDeletedIdsLocally() {
-            try {
-                localStorage.setItem(DELETED_IDS_LOCAL_KEY, JSON.stringify(Array.from(deletedWishIds)));
-            } catch (e) {}
-        }
-
         function copySquadSyncLink() {
             try {
-                const jsonStr = JSON.stringify(wishesData);
-                const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
                 const baseUrl = window.location.href.split('#')[0];
-                const fullUrl = `${baseUrl}#wishes=${encodeURIComponent(b64)}`;
+                const compact = wishesData.slice(0, 20).map(w => ({
+                    id: w.id,
+                    author: w.author,
+                    text: w.text,
+                    date: w.date,
+                    createdAt: w.createdAt
+                }));
+                const shareUrl = compact.length > 0
+                    ? `${baseUrl}#wishes=${encodeURIComponent(btoa(JSON.stringify(compact)))}`
+                    : baseUrl;
                 const tempInput = document.createElement('input');
-                tempInput.value = fullUrl;
+                tempInput.value = shareUrl;
                 document.body.appendChild(tempInput);
                 tempInput.select();
                 document.execCommand('copy');
                 document.body.removeChild(tempInput);
-                showToast('Live Sync Link copied! Paste in WhatsApp 🔗', '📋');
+                showToast('Copied live squad sync link to clipboard! 🔗', '✅');
             } catch (e) {
                 showToast('Could not copy sync link', '⚠️');
             }
+        }
+
+        const BASE_PAGE_TITLE = '😍Best buddies forever🥳 | 4th Anniversary Surprise';
+        let unreadSquadCount = 0;
+        let squadNotificationsEnabled = localStorage.getItem(SQUAD_NOTIF_PREF_KEY) !== 'false';
+        let knownChatMsgIds = new Set();
+        let knownWishIds = new Set();
+        let isInitialSyncWarmup = true;
+        let sharedAudioCtx = null;
+        let localTabClientId = 'tab_' + Math.random().toString(36).slice(2, 10);
+
+        function unlockSquadAudio() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return null;
+                if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+                if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+                return sharedAudioCtx;
+            } catch (e) {
+                return null;
+            }
+        }
+        ['click', 'touchstart', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, unlockSquadAudio, { once: true, passive: true });
+        });
+
+        function playSquadNotificationChime() {
+            if (!squadNotificationsEnabled) return;
+            try {
+                const ctx = unlockSquadAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const notes = [659.25, 880, 1046.5];
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.1 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.28);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + idx * 0.1);
+                    osc.stop(now + idx * 0.1 + 0.3);
+                });
+            } catch (e) {}
+        }
+
+        function updateUnreadTabBadge() {
+            document.title = unreadSquadCount > 0
+                ? `(${unreadSquadCount}) ${BASE_PAGE_TITLE}`
+                : BASE_PAGE_TITLE;
+        }
+
+        window.addEventListener('focus', () => {
+            if (unreadSquadCount > 0) {
+                unreadSquadCount = 0;
+                updateUnreadTabBadge();
+            }
+        });
+
+        function updateSquadNotifButtonsUI() {
+            const navIcon = document.getElementById('squad-notif-icon');
+            const navLabel = document.getElementById('squad-notif-label');
+            const chatBtn = document.getElementById('chat-header-notif-btn');
+            const permGranted = ('Notification' in window) && Notification.permission === 'granted';
+
+            if (squadNotificationsEnabled) {
+                if (navIcon) navIcon.textContent = '🔔';
+                if (navLabel) navLabel.textContent = permGranted ? 'Alerts ON' : 'Enable Alerts';
+                if (chatBtn) chatBtn.textContent = permGranted ? '🔔 Alerts ON' : '🔔 Enable Alerts';
+            } else {
+                if (navIcon) navIcon.textContent = '🔕';
+                if (navLabel) navLabel.textContent = 'Muted';
+                if (chatBtn) chatBtn.textContent = '🔕 Muted';
+            }
+        }
+
+        async function showSystemBrowserNotification(title, bodyText, tagKey) {
+            if (!('Notification' in window)) return false;
+            if (Notification.permission === 'default') {
+                try {
+                    const perm = await Notification.requestPermission();
+                    updateSquadNotifButtonsUI();
+                    if (perm !== 'granted') return false;
+                } catch (e) {
+                    return false;
+                }
+            }
+            if (Notification.permission !== 'granted') return false;
+
+            const options = {
+                body: bodyText,
+                tag: tagKey || 'bbf-squad-live',
+                renotify: true,
+                vibrate: [200, 100, 200]
+            };
+
+            try {
+                const notif = new Notification(title, options);
+                notif.onclick = () => {
+                    window.focus();
+                    document.getElementById('chat-highlights')?.scrollIntoView({ behavior: 'smooth' });
+                    notif.close();
+                };
+                return true;
+            } catch (err) {
+                // Android Chrome requires ServiceWorkerRegistration.showNotification()
+                if ('serviceWorker' in navigator) {
+                    try {
+                        const reg = await navigator.serviceWorker.ready;
+                        if (reg && reg.showNotification) {
+                            await reg.showNotification(title, options);
+                            return true;
+                        }
+                    } catch (swErr) {}
+                }
+                return false;
+            }
+        }
+
+        async function sendTestSquadNotification() {
+            unlockSquadAudio();
+            squadNotificationsEnabled = true;
+            localStorage.setItem(SQUAD_NOTIF_PREF_KEY, 'true');
+            updateSquadNotifButtonsUI();
+            playSquadNotificationChime();
+            const shown = await showSystemBrowserNotification(
+                '🔔 😍Best buddies forever🥳',
+                'Test alert working! You will hear this chime & see popups when any of the 8 buddies messages!',
+                'bbf-test-notif'
+            );
+            showToast(
+                shown
+                    ? 'Test notification & chime sent! 🔔🥳'
+                    : 'Sound chime played! (Allow browser notifications in site settings for popup banners) 🔔',
+                '🔔'
+            );
+        }
+
+        async function toggleSquadNotifications() {
+            unlockSquadAudio();
+            if (!('Notification' in window)) {
+                squadNotificationsEnabled = !squadNotificationsEnabled;
+                localStorage.setItem(SQUAD_NOTIF_PREF_KEY, String(squadNotificationsEnabled));
+                updateSquadNotifButtonsUI();
+                if (squadNotificationsEnabled) playSquadNotificationChime();
+                showToast(squadNotificationsEnabled ? 'In-app sound alerts ON 🔔' : 'Alerts muted 🔕', squadNotificationsEnabled ? '🔔' : '🔕');
+                return;
+            }
+
+            if (Notification.permission === 'default') {
+                const perm = await Notification.requestPermission();
+                squadNotificationsEnabled = true;
+                localStorage.setItem(SQUAD_NOTIF_PREF_KEY, 'true');
+                updateSquadNotifButtonsUI();
+                playSquadNotificationChime();
+                if (perm === 'granted') {
+                    await showSystemBrowserNotification(
+                        '😍Best buddies forever🥳',
+                        'Live notifications are ON! You will be alerted whenever any of the 8 buddies messages.',
+                        'bbf-welcome-notif'
+                    );
+                    showToast('Real-time squad notifications enabled! 🔔', '🥳');
+                } else {
+                    showToast('Popup permission denied — in-app sound chime & banner alerts are ON 🔔', '🔔');
+                }
+                return;
+            }
+
+            if (Notification.permission === 'denied' && !squadNotificationsEnabled) {
+                squadNotificationsEnabled = true;
+                localStorage.setItem(SQUAD_NOTIF_PREF_KEY, 'true');
+                updateSquadNotifButtonsUI();
+                playSquadNotificationChime();
+                showToast('In-app sound & toast alerts ON! (Enable site notifications in browser lock icon for OS popups) 🔔', '🔔');
+                return;
+            }
+
+            squadNotificationsEnabled = !squadNotificationsEnabled;
+            localStorage.setItem(SQUAD_NOTIF_PREF_KEY, String(squadNotificationsEnabled));
+            updateSquadNotifButtonsUI();
+            if (squadNotificationsEnabled) {
+                playSquadNotificationChime();
+                showToast('Real-time squad alerts turned ON 🔔', '🔔');
+            } else {
+                showToast('Squad notifications muted 🔕', '🔕');
+            }
+        }
+
+        function triggerIncomingSquadAlert(title, bodyText, tagKey) {
+            if (!squadNotificationsEnabled) return;
+
+            playSquadNotificationChime();
+
+            if (document.hidden || !document.hasFocus()) {
+                unreadSquadCount++;
+                updateUnreadTabBadge();
+            }
+            showToast(`${title}: ${bodyText}`, '💬');
+            showSystemBrowserNotification(title, bodyText, tagKey);
         }
 
         const floatingColors = [
@@ -2474,7 +2729,7 @@
                         if (syncPill) {
                             syncPill.textContent = '🟢 Live Multi-Device Sync Active';
                         }
-                        client.subscribe([MQTT_RETAINED_TOPIC, MQTT_WISH_EVENTS_TOPIC, MQTT_CHAT_TOPIC], { qos: 1 }, () => {
+                        client.subscribe([MQTT_RETAINED_TOPIC, MQTT_WISH_EVENTS_TOPIC, MQTT_CHAT_TOPIC, MQTT_CHAT_EVENTS_TOPIC], { qos: 1 }, () => {
                             setTimeout(() => {
                                 if (!hasReceivedCloudState && (wishesData.length > 0 || deletedWishIds.size > 0)) {
                                     publishRetainedStateToAllBrokers();
@@ -2487,13 +2742,59 @@
                     });
 
                     client.on('message', (topic, message) => {
+                        if (topic === MQTT_CHAT_EVENTS_TOPIC) {
+                            try {
+                                const evData = JSON.parse(message.toString());
+                                if (evData && evData.action === 'NEW_CHAT_MSG' && evData.msg) {
+                                    const incomingMsg = evData.msg;
+                                    const isFromThisTab = evData.originTabId === localTabClientId;
+                                    const isUnseen = !knownChatMsgIds.has(String(incomingMsg.id));
+
+                                    squadChatMessages = mergeChatLists([incomingMsg], squadChatMessages);
+                                    squadChatMessages.forEach(m => knownChatMsgIds.add(String(m.id)));
+                                    persistChatLocally();
+                                    renderSquadChat();
+
+                                    if (!isFromThisTab && isUnseen && !incomingMsg.deletedForEveryone) {
+                                        const meta = buddyChatMeta[incomingMsg.sender] || { emoji: '🥳' };
+                                        const preview = incomingMsg.audioData
+                                            ? `🎙️ Sent a Voice Note (${incomingMsg.audioDuration || '0:05'})`
+                                            : incomingMsg.text;
+                                        triggerIncomingSquadAlert(
+                                            `💬 ${incomingMsg.sender} ${meta.emoji} • Best buddies forever`,
+                                            preview,
+                                            `chat_${incomingMsg.id}`
+                                        );
+                                    }
+                                }
+                            } catch (e) {}
+                            return;
+                        }
+
                         if (topic === MQTT_CHAT_TOPIC) {
                             try {
                                 const chatData = JSON.parse(message.toString());
                                 if (chatData && Array.isArray(chatData.messages)) {
+                                    const brandNewMsgs = chatData.messages.filter(m =>
+                                        m && m.id && !knownChatMsgIds.has(String(m.id)) && !m.deletedForEveryone
+                                    );
                                     squadChatMessages = mergeChatLists(chatData.messages, squadChatMessages);
+                                    squadChatMessages.forEach(m => knownChatMsgIds.add(String(m.id)));
                                     persistChatLocally();
                                     renderSquadChat();
+
+                                    if (!isInitialSyncWarmup && brandNewMsgs.length > 0) {
+                                        const latest = brandNewMsgs[brandNewMsgs.length - 1];
+                                        const meta = buddyChatMeta[latest.sender] || { emoji: '🥳' };
+                                        const preview = latest.audioData
+                                            ? `🎙️ Sent a Voice Note (${latest.audioDuration || '0:05'})`
+                                            : latest.text;
+                                        triggerIncomingSquadAlert(
+                                            `💬 ${latest.sender} ${meta.emoji} • Best buddies forever`,
+                                            preview,
+                                            `chat_${latest.id}`
+                                        );
+                                    }
                                 }
                             } catch (e) {}
                             return;
@@ -2503,9 +2804,19 @@
                             try {
                                 const evData = JSON.parse(message.toString());
                                 if (evData && evData.action === 'ADD_WISH' && evData.wish) {
+                                    const isFromThisTab = evData.originTabId === localTabClientId;
+                                    const isNewWish = !knownWishIds.has(String(evData.wish.id));
                                     wishesData = mergeWishesLists([evData.wish], wishesData);
+                                    wishesData.forEach(w => knownWishIds.add(String(w.id)));
                                     persistWishesLocally();
                                     renderFloatingWishes();
+                                    if (!isFromThisTab && isNewWish) {
+                                        triggerIncomingSquadAlert(
+                                            `🎈 New Wish from ${evData.wish.author}`,
+                                            evData.wish.text,
+                                            `wish_${evData.wish.id}`
+                                        );
+                                    }
                                 } else if (evData && evData.action === 'DELETE_WISH' && evData.wishId) {
                                     deletedWishIds.add(String(evData.wishId));
                                     wishesData = wishesData.filter(w => String(w.id) !== String(evData.wishId));
@@ -2693,11 +3004,12 @@
                 date: dateLabel,
                 createdAt: Date.now()
             };
+            knownWishIds.add(String(newWish.id));
             wishesData.unshift(newWish);
             floatingVisible = true;
             persistWishesLocally();
             renderFloatingWishes();
-            publishWishEventToAllBrokers({ action: 'ADD_WISH', wish: newWish });
+            publishWishEventToAllBrokers({ action: 'ADD_WISH', wish: newWish, originTabId: localTabClientId });
             publishRetainedStateToAllBrokers();
             return newWish;
         }
@@ -3475,17 +3787,21 @@
                         existing.updatedAt = msgUpdatedAt;
                     }
                     if (!existing.deletedForEveryone) {
-                        const mergedReacts = Array.from(new Set([...(existing.reactions || []), ...(msg.reactions || [])]));
-                        existing.reactions = mergedReacts;
+                        const combinedReactions = new Set([
+                            ...(existing.reactions || []),
+                            ...(Array.isArray(msg.reactions) ? msg.reactions : [])
+                        ]);
+                        existing.reactions = Array.from(combinedReactions);
                     }
                 }
             });
-            return Array.from(map.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)).slice(-80);
+            return Array.from(map.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
         }
 
-        function publishSquadChatToAllBrokers() {
+        function publishSquadChatToAllBrokers(newSingleMsg = null) {
             const payloadObj = {
                 messages: squadChatMessages.slice(-80),
+                newMsg: newSingleMsg,
                 updatedAt: Date.now()
             };
             const payloadStr = JSON.stringify(payloadObj);
@@ -3497,6 +3813,13 @@
             mqttClients.forEach(client => {
                 if (client && client.connected) {
                     try {
+                        if (newSingleMsg) {
+                            client.publish(
+                                MQTT_CHAT_EVENTS_TOPIC,
+                                JSON.stringify({ action: 'NEW_CHAT_MSG', msg: newSingleMsg, originTabId: localTabClientId }),
+                                { qos: 1, retain: false }
+                            );
+                        }
                         client.publish(MQTT_CHAT_TOPIC, payloadStr, { qos: 1, retain: true });
                     } catch (e) {}
                 }
@@ -3943,7 +4266,7 @@
                         const base64Audio = reader.result;
                         const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                         const replySnapshot = activeChatReplyTarget ? { ...activeChatReplyTarget } : null;
-                        squadChatMessages.push({
+                        const newVoiceMsg = {
                             id: `voice_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
                             sender,
                             text: '🎙️ Voice Note',
@@ -3953,11 +4276,13 @@
                             time: nowStr,
                             createdAt: Date.now(),
                             reactions: []
-                        });
+                        };
+                        knownChatMsgIds.add(String(newVoiceMsg.id));
+                        squadChatMessages.push(newVoiceMsg);
                         cancelSquadChatReply();
                         persistChatLocally();
                         renderSquadChat();
-                        publishSquadChatToAllBrokers();
+                        publishSquadChatToAllBrokers(newVoiceMsg);
                         showToast(`${sender} sent a voice note (${durLabel})! 🎙️`, '🥳');
                     };
                     reader.readAsDataURL(audioBlob);
@@ -4017,7 +4342,7 @@
 
                 const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 const replySnapshot = activeChatReplyTarget ? { ...activeChatReplyTarget } : null;
-                squadChatMessages.push({
+                const newTextMsg = {
                     id: `chat_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
                     sender,
                     text,
@@ -4026,14 +4351,16 @@
                     createdAt: Date.now(),
                     updatedAt: Date.now(),
                     reactions: []
-                });
+                };
+                knownChatMsgIds.add(String(newTextMsg.id));
+                squadChatMessages.push(newTextMsg);
 
                 inputEl.value = '';
                 cancelSquadChatReply();
                 document.getElementById('chat-emoji-drawer')?.classList.add('hidden');
                 persistChatLocally();
                 renderSquadChat();
-                publishSquadChatToAllBrokers();
+                publishSquadChatToAllBrokers(newTextMsg);
             });
         }
 
@@ -4041,10 +4368,14 @@
         updateAutoBirthdayUI();
         loadSavedWishesOnBoot();
         loadSavedChatOnBoot();
+        wishesData.forEach(w => knownWishIds.add(String(w.id)));
+        squadChatMessages.forEach(m => knownChatMsgIds.add(String(m.id)));
+        updateSquadNotifButtonsUI();
         initSquadEmojiGrid();
         renderFloatingWishes();
         renderSquadChat();
         initMqttCloudSync();
+        setTimeout(() => { isInitialSyncWarmup = false; }, 2200);
         renderHotPotatoRing(-1, false);
         initMemoryGame();
     </script>

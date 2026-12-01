@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>😍Best buddies forever🥳 | 4th Anniversary Surprise</title>
+    <title>😍Best buddies forever🥳</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- MQTT over WebSockets for Real-Time Cross-Device Floating Wishes, Birthdays & Global Delete Sync -->
@@ -403,7 +403,7 @@
                 <a href="#party-zone" class="hover:text-cyan-300 transition">Games & Cake</a>
             </div>
             <div class="flex items-center gap-2">
-                <button onclick="openBirthdayManagerModal()" class="px-3 py-2 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-200 text-xs font-bold transition cursor-pointer" title="Manage all 8 buddies' birthday dates without editing code">
+                <button onclick="openBirthdayCalendarViewModal()" class="px-3 py-2 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-200 text-xs font-bold transition cursor-pointer" title="View all 8 locked buddy birthday dates">
                     🎂 Birthdays
                 </button>
                 <button onclick="triggerConfettiBurst()" class="px-4 py-2 rounded-full neon-animated-bg text-white text-xs sm:text-sm font-bold shadow-lg shadow-pink-500/40 hover:scale-105 active:scale-95 transition cursor-pointer">
@@ -492,19 +492,8 @@
                     </span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <select id="spotlight-buddy-switcher" onchange="selectSpotlightBuddyManually(this.value)" aria-label="Preview any buddy birthday" class="px-3 py-1.5 rounded-full bg-[#120d2e] border border-amber-400/40 text-amber-200 text-xs font-bold focus:outline-none cursor-pointer">
-                        <option value="AUTO">✨ Auto (Today / Next Birthday)</option>
-                        <option value="Gowri">🎂 Preview Gowri</option>
-                        <option value="Sai">🎂 Preview Sai</option>
-                        <option value="Shashi">🎂 Preview Shashi</option>
-                        <option value="Gopi">🎂 Preview Gopi</option>
-                        <option value="Alisha">🎂 Preview Alisha</option>
-                        <option value="Mohan">🎂 Preview Mohan</option>
-                        <option value="Minni">🎂 Preview Minni</option>
-                        <option value="Yuvaraj">🎂 Preview Yuvaraj</option>
-                    </select>
-                    <button type="button" onclick="openBirthdayManagerModal()" class="px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow transition cursor-pointer">
-                        ⚙️ Set All 8 Dates
+                    <button type="button" onclick="openBirthdayCalendarViewModal()" class="px-3.5 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-200 font-extrabold text-xs shadow transition cursor-pointer">
+                        🔒 View All 8 Dates
                     </button>
                 </div>
             </div>
@@ -1521,21 +1510,47 @@
                     <label for="buddy-media-file-input" class="absolute bottom-2.5 right-2.5 z-20 px-3 py-1.5 rounded-full bg-black/75 hover:bg-pink-600/85 border border-white/25 text-[11px] font-bold text-white cursor-pointer backdrop-blur-md transition shadow">
                         🎬 Swap Video
                     </label>
-                    <input id="buddy-media-file-input" type="file" accept="video/*" class="hidden" onchange="loadCustomActionMedia(event)">
+                    <input id="buddy-media-file-input" type="file" accept="video/mp4,video/*" class="hidden" onchange="loadCustomActionMedia(event)">
                 </div>
 
-                <div class="relative z-20 flex items-center justify-between px-4 sm:px-10 mt-2">
-                    <span id="stage-left-name" class="font-display font-bold text-xs sm:text-sm text-slate-200 drop-shadow">⏳ Late replier</span>
-                    <span id="stage-right-name" class="font-display font-bold text-xs sm:text-sm text-slate-200 drop-shadow">🍔 Food critic</span>
+                <div class="relative z-20 flex items-center justify-around gap-4 mt-3 px-4">
+                    <div class="text-center">
+                        <div id="stage-left-name" class="text-xs sm:text-sm font-bold text-cyan-200">⏳ Late replier</div>
+                    </div>
+                    <div class="text-center">
+                        <div id="stage-right-name" class="text-xs sm:text-sm font-bold text-pink-200">🍔 Food critic</div>
+                    </div>
                 </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-2.5 mt-4">
-                <button onclick="shareBuddyConnectionCard()" class="flex-1 py-3 rounded-xl neon-animated-bg text-white font-extrabold text-xs sm:text-sm shadow-lg transition cursor-pointer">
-                    📲 Share Moment Card
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
+                <button onclick="shareBuddyConnectionCard()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/30 transition cursor-pointer">
+                    📤 Share Moment to WhatsApp &amp; Email
                 </button>
-                <button onclick="closeBuddyActionModal()" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer">
+                <button onclick="closeBuddyActionModal()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer">
                     Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOCKED FAB 8 BIRTHDAY CALENDAR MODAL (READ-ONLY PERMANENT DATES) -->
+    <div id="birthday-manager-modal" class="fixed inset-0 z-[115] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="bg-gradient-to-br from-[#191242] via-[#26124d] to-[#121638] border-2 border-amber-400/50 rounded-3xl max-w-lg w-full p-6 shadow-[0_0_50px_rgba(251,191,36,0.35)] relative my-auto">
+            <button type="button" onclick="closeBirthdayManagerModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center transition cursor-pointer">
+                ✕
+            </button>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+                🔒 Permanent Fab 8 Birthday List
+            </span>
+            <h3 class="font-display text-2xl font-bold text-white mb-1">All 8 Buddies' Birthdays</h3>
+            <p class="text-xs text-slate-300 mb-4">
+                These dates are permanently fixed so nobody can change them. The spotlight &amp; marquee update automatically on every birthday!
+            </p>
+            <div id="birthday-manager-fields" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1 mb-5"></div>
+            <div class="flex">
+                <button type="button" onclick="closeBirthdayManagerModal()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition cursor-pointer">
+                    ✅ Close
                 </button>
             </div>
         </div>
@@ -1643,31 +1658,6 @@
         </div>
     </div>
 
-    <!-- ONE-CLICK FAB 8 BIRTHDAY MANAGER MODAL (NEVER EDIT CODE AGAIN!) -->
-    <div id="birthday-manager-modal" class="fixed inset-0 z-[115] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto">
-        <div class="bg-gradient-to-br from-[#191242] via-[#26124d] to-[#121638] border-2 border-amber-400/50 rounded-3xl max-w-lg w-full p-6 shadow-[0_0_50px_rgba(251,191,36,0.35)] relative my-auto">
-            <button type="button" onclick="closeBirthdayManagerModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center transition cursor-pointer">
-                ✕
-            </button>
-            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
-                🎂 Automatic Birthday Calendar
-            </span>
-            <h3 class="font-display text-2xl font-bold text-white mb-1">Set All 8 Buddies' Birthdays</h3>
-            <p class="text-xs text-slate-300 mb-4">
-                Save everyone's birthday once here — the website automatically detects today's & next upcoming birthdays and syncs across all buddies' devices!
-            </p>
-            <div id="birthday-manager-fields" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1 mb-5"></div>
-            <div class="flex gap-3">
-                <button type="button" onclick="closeBirthdayManagerModal()" class="flex-1 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer">
-                    Cancel
-                </button>
-                <button type="button" onclick="saveAllBuddyBirthdays()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition cursor-pointer">
-                    ✅ Save & Sync All 8
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-5 right-5 z-[120] transform translate-y-24 opacity-0 transition-all duration-300 bg-[#18133a] border border-pink-400/40 text-white px-5 py-3.5 rounded-2xl shadow-2xl text-sm font-semibold flex items-center gap-2.5 max-w-sm">
         <span id="toast-icon">🎉</span>
@@ -1676,12 +1666,12 @@
 
     <script>
         // ==========================================
-        // 1. CONFETTI OVERLAY & TOAST NOTIFICATIONS
+        // 1. CONFETTI & FAB 8 ROSTER DATA
         // ==========================================
         const confettiCanvas = document.getElementById('confetti-overlay-canvas');
         const confettiCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
         let confettiPieces = [];
-        let confettiAnimating = false;
+        let confettiAnimId = null;
 
         function resizeConfettiCanvas() {
             if (!confettiCanvas) return;
@@ -1691,56 +1681,48 @@
         window.addEventListener('resize', resizeConfettiCanvas);
         resizeConfettiCanvas();
 
-        function triggerConfettiBurst(originXRatio = 0.5, originYRatio = 0.45) {
-            if (!confettiCanvas || !confettiCtx) return;
-            const colors = ['#ec4899', '#a855f7', '#38bdf8', '#fde047', '#34d399', '#fb7185'];
-            const originX = confettiCanvas.width * originXRatio;
-            const originY = confettiCanvas.height * originYRatio;
-
-            for (let i = 0; i < 65; i++) {
+        function triggerConfettiBurst(originX = 0.5, originY = 0.35) {
+            if (!confettiCtx || !confettiCanvas) return;
+            const colors = ['#ff0080', '#fde047', '#38bdf8', '#a855f7', '#34d399', '#fb7185'];
+            for (let i = 0; i < 85; i++) {
                 const angle = Math.random() * Math.PI * 2;
-                const speed = 3 + Math.random() * 8;
+                const speed = 3 + Math.random() * 7.5;
                 confettiPieces.push({
-                    x: originX,
-                    y: originY,
+                    x: confettiCanvas.width * originX,
+                    y: confettiCanvas.height * originY,
                     vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed - 3,
+                    vy: Math.sin(angle) * speed - 3.5,
                     size: 5 + Math.random() * 6,
                     color: colors[Math.floor(Math.random() * colors.length)],
-                    rotation: Math.random() * 360,
+                    rot: Math.random() * 360,
                     vRot: (Math.random() - 0.5) * 12,
-                    alpha: 1
+                    life: 95 + Math.random() * 40
                 });
             }
-
-            if (!confettiAnimating) {
-                confettiAnimating = true;
-                animateConfetti();
-            }
+            if (!confettiAnimId) animateConfetti();
         }
 
         function animateConfetti() {
             if (!confettiCtx || !confettiCanvas) return;
             confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiPieces = confettiPieces.filter(p => p.life > 0);
             confettiPieces.forEach(p => {
                 p.x += p.vx;
                 p.y += p.vy;
-                p.vy += 0.22;
-                p.rotation += p.vRot;
-                p.alpha -= 0.014;
+                p.vy += 0.18;
+                p.rot += p.vRot;
+                p.life--;
                 confettiCtx.save();
                 confettiCtx.translate(p.x, p.y);
-                confettiCtx.rotate((p.rotation * Math.PI) / 180);
-                confettiCtx.globalAlpha = Math.max(0, p.alpha);
+                confettiCtx.rotate((p.rot * Math.PI) / 180);
                 confettiCtx.fillStyle = p.color;
                 confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
                 confettiCtx.restore();
             });
-            confettiPieces = confettiPieces.filter(p => p.alpha > 0 && p.y < confettiCanvas.height + 30);
             if (confettiPieces.length > 0) {
-                requestAnimationFrame(animateConfetti);
+                confettiAnimId = requestAnimationFrame(animateConfetti);
             } else {
-                confettiAnimating = false;
+                confettiAnimId = null;
             }
         }
 
@@ -1749,9 +1731,9 @@
             const toast = document.getElementById('toast');
             const msgEl = document.getElementById('toast-msg');
             const iconEl = document.getElementById('toast-icon');
-            if (!toast || !msgEl || !iconEl) return;
-            msgEl.textContent = message;
-            iconEl.textContent = icon;
+            if (!toast) return;
+            if (msgEl) msgEl.textContent = message;
+            if (iconEl) iconEl.textContent = icon;
             toast.classList.remove('translate-y-24', 'opacity-0');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
@@ -1759,86 +1741,43 @@
             }, 3400);
         }
 
-        // ==========================================
-        // 2. FAB 8 ROSTER, FILTER & HUG/HANDSHAKE SELECTION
-        // ==========================================
         const fab8Roster = [
-            { name: 'Gowri', gender: 'girl', title: 'The chaos cordinator', emoji: '🌪️', photo: './fab8/gowri.jpeg' },
-            { name: 'Sai', gender: 'boy', title: 'Trip planner', emoji: '🗺️', photo: './fab8/sai.jpeg' },
-            { name: 'Shashi', gender: 'girl', title: 'Voice note podcaster', emoji: '🎙️', photo: './fab8/sashi.jpeg' },
-            { name: 'Gopi', gender: 'boy', title: 'Meme dealer', emoji: '😂', photo: './fab8/gopi.jpeg' },
-            { name: 'Alisha', gender: 'girl', title: 'Hype machine', emoji: '🔥', photo: './fab8/alisha.jpeg' },
-            { name: 'Mohan', gender: 'boy', title: 'Late replier', emoji: '⏳', photo: './fab8/mohan.jpeg' },
-            { name: 'Minni', gender: 'girl', title: 'Midnight philosopher', emoji: '🌙', photo: './fab8/minni.jpeg' },
-            { name: 'Yuvaraj', gender: 'boy', title: 'Food critic', emoji: '🍔', photo: './fab8/yuvaraj.jpeg' }
+            { name: 'Gowri', gender: 'girl', emoji: '🌪️', title: 'The chaos cordinator', photo: './fab8/gowri.jpeg' },
+            { name: 'Sai', gender: 'boy', emoji: '🗺️', title: 'Trip planner', photo: './fab8/sai.jpeg' },
+            { name: 'Shashi', gender: 'girl', emoji: '🎙️', title: 'Voice note podcaster', photo: './fab8/sashi.jpeg' },
+            { name: 'Gopi', gender: 'boy', emoji: '😂', title: 'Meme dealer', photo: './fab8/gopi.jpeg' },
+            { name: 'Alisha', gender: 'girl', emoji: '🔥', title: 'Hype machine', photo: './fab8/alisha.jpeg' },
+            { name: 'Mohan', gender: 'boy', emoji: '⏳', title: 'Late replier', photo: './fab8/mohan.jpeg' },
+            { name: 'Minni', gender: 'girl', emoji: '🌙', title: 'Midnight philosopher', photo: './fab8/minni.jpeg' },
+            { name: 'Yuvaraj', gender: 'boy', emoji: '🍔', title: 'Food critic', photo: './fab8/yuvaraj.jpeg' }
         ];
 
         // ==========================================
-        // 2A. AUTOMATIC BIRTHDAY ENGINE (ZERO CODE EDITS NEEDED!)
+        // 2A. PERMANENT AUTOMATIC BIRTHDAY ENGINE (LOCKED DATES)
         // ==========================================
-        const BIRTHDAYS_LOCAL_KEY = 'bbf_fab8_birthdays_v1';
-        const MQTT_BIRTHDAYS_TOPIC = 'best-buddies-forever-fab8-2022/retained-birthdays-v1';
+        const PERMANENT_BUDDY_BIRTHDAYS = Object.freeze({
+            Alisha: { month: 1, day: 23, displayName: 'Alisha' },
+            Sai: { month: 3, day: 6, displayName: 'Saipavan' },
+            Shashi: { month: 3, day: 27, displayName: 'Shashi' },
+            Minni: { month: 5, day: 20, displayName: 'Minni' },
+            Gopi: { month: 11, day: 26, displayName: 'Gopi' },
+            Yuvaraj: { month: 12, day: 7, displayName: 'Yuvaraj' },
+            Mohan: { month: 12, day: 8, displayName: 'Mohan' },
+            Gowri: { month: 12, day: 24, displayName: 'Gowri' }
+        });
 
-        const defaultBuddyBirthdays = {
-            Gowri: { month: 3, day: 15 },
-            Sai: { month: 5, day: 20 },
-            Shashi: { month: 7, day: 12 },
-            Gopi: { month: 11, day: 25 },
-            Alisha: { month: 9, day: 8 },
-            Mohan: { month: 12, day: 8 },
-            Minni: { month: 2, day: 14 },
-            Yuvaraj: { month: 12, day: 7 }
-        };
-
-        let buddyBirthdays = JSON.parse(JSON.stringify(defaultBuddyBirthdays));
-        let manualSpotlightOverride = 'AUTO';
         let activeSpotlightBuddy = null;
 
         const monthNamesShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         const monthNamesFull = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-        function loadSavedBirthdaysOnBoot() {
-            try {
-                const raw = localStorage.getItem(BIRTHDAYS_LOCAL_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed && typeof parsed === 'object') {
-                        fab8Roster.forEach(b => {
-                            if (parsed[b.name] && parsed[b.name].month && parsed[b.name].day) {
-                                buddyBirthdays[b.name] = {
-                                    month: Math.min(12, Math.max(1, Number(parsed[b.name].month))),
-                                    day: Math.min(31, Math.max(1, Number(parsed[b.name].day)))
-                                };
-                            }
-                        });
-                    }
-                }
-            } catch (e) {}
-        }
-
-        function persistBirthdaysLocally() {
-            try {
-                localStorage.setItem(BIRTHDAYS_LOCAL_KEY, JSON.stringify(buddyBirthdays));
-            } catch (e) {}
-        }
-
-        function publishBirthdaysToAllBrokers() {
-            const payloadStr = JSON.stringify({ birthdays: buddyBirthdays, updatedAt: Date.now() });
-            mqttClients.forEach(client => {
-                if (client && client.connected) {
-                    try {
-                        client.publish(MQTT_BIRTHDAYS_TOPIC, payloadStr, { qos: 1, retain: true });
-                    } catch (e) {}
-                }
-            });
-        }
 
         function computeUpcomingBirthdays() {
             const now = new Date();
             const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
             return fab8Roster.map(b => {
-                const bd = buddyBirthdays[b.name] || { month: 12, day: 7 };
+                const bd = PERMANENT_BUDDY_BIRTHDAYS[b.name] || { month: 12, day: 7, displayName: b.name };
+                const celebName = bd.displayName || b.name;
                 let target = new Date(now.getFullYear(), bd.month - 1, bd.day);
                 if (target < todayStart) {
                     target = new Date(now.getFullYear() + 1, bd.month - 1, bd.day);
@@ -1846,6 +1785,7 @@
                 const diffDays = Math.round((target - todayStart) / (1000 * 60 * 60 * 24));
                 return {
                     ...b,
+                    displayName: celebName,
                     month: bd.month,
                     day: bd.day,
                     dateLabel: `${bd.day} ${monthNamesShort[bd.month - 1]}`,
@@ -1858,42 +1798,43 @@
 
         function updateAutoBirthdayUI() {
             const upcomingList = computeUpcomingBirthdays();
-            const primary = manualSpotlightOverride !== 'AUTO'
-                ? (upcomingList.find(x => x.name === manualSpotlightOverride) || upcomingList[0])
-                : upcomingList[0];
-            const runnerUp = upcomingList.find(x => x.name !== primary.name) || upcomingList[1];
+            const primary = upcomingList[0];
+            const runnerUp = upcomingList[1];
             activeSpotlightBuddy = primary;
+
+            const pName = primary.displayName || primary.name;
+            const rName = runnerUp.displayName || runnerUp.name;
 
             // 1. Update Navbar & Hero CTA
             const navLink = document.getElementById('nav-birthday-link');
             const heroCta = document.getElementById('hero-birthday-cta');
-            if (navLink) navLink.textContent = `🎂 ${primary.name}'s B'day`;
+            if (navLink) navLink.textContent = `🎂 ${pName}'s B'day`;
             if (heroCta) {
                 heroCta.textContent = primary.isToday
-                    ? `🎂 Wish ${primary.name} Happy Birthday Today!`
-                    : `🎂 Wish ${primary.name} (${primary.dateLabel})!`;
+                    ? `🎂 Wish ${pName} Happy Birthday Today!`
+                    : `🎂 Wish ${pName} (${primary.dateLabel})!`;
             }
 
             // 2. Update Top Scrolling Marquee Automatically
             const marqueeEl = document.getElementById('dynamic-birthday-marquee');
             if (marqueeEl && primary && runnerUp) {
                 const primaryBanner = primary.isToday
-                    ? `🎂🥳 TODAY IS ${primary.name.toUpperCase()}'S BIRTHDAY (${primary.fullDateLabel})! Happy Birthday to our ${primary.title}, <span class="text-cyan-300 underline decoration-amber-400">${primary.name.toUpperCase()} ${primary.emoji}</span>!`
-                    : `🎂🥳 ${primary.fullDateLabel.toUpperCase()} BIRTHDAY COUNTDOWN (${primary.daysUntil === 1 ? 'TOMORROW!' : `in ${primary.daysUntil} days`}): Advance Happy Birthday to our ${primary.title}, <span class="text-cyan-300 underline decoration-amber-400">${primary.name.toUpperCase()} ${primary.emoji}</span>!`;
+                    ? `🎂🥳 TODAY IS ${pName.toUpperCase()}'S BIRTHDAY (${primary.fullDateLabel})! Happy Birthday to our ${primary.title}, <span class="text-cyan-300 underline decoration-amber-400">${pName.toUpperCase()} ${primary.emoji}</span>!`
+                    : `🎂🥳 ${primary.fullDateLabel.toUpperCase()} BIRTHDAY COUNTDOWN (${primary.daysUntil === 1 ? 'TOMORROW!' : `in ${primary.daysUntil} days`}): Advance Happy Birthday to our ${primary.title}, <span class="text-cyan-300 underline decoration-amber-400">${pName.toUpperCase()} ${primary.emoji}</span>!`;
 
                 const runnerUpBanner = runnerUp.isToday
-                    ? `🎉🎂 ALSO CELEBRATING TODAY: Happy Birthday <span class="text-emerald-300 underline decoration-emerald-400">${runnerUp.name.toUpperCase()} ${runnerUp.emoji}</span>!`
-                    : `⏳🎉 NEXT UP ON <span class="text-pink-300">${runnerUp.fullDateLabel.toUpperCase()}</span> (${runnerUp.daysUntil === 1 ? 'Tomorrow!' : `in ${runnerUp.daysUntil} days`}): Advance Happy Birthday to our ${runnerUp.title}, <span class="text-emerald-300 underline decoration-emerald-400">${runnerUp.name.toUpperCase()} ${runnerUp.emoji}</span>!`;
+                    ? `🎉🎂 ALSO CELEBRATING TODAY: Happy Birthday <span class="text-emerald-300 underline decoration-emerald-400">${rName.toUpperCase()} ${runnerUp.emoji}</span>!`
+                    : `⏳🎉 NEXT UP ON <span class="text-pink-300">${runnerUp.fullDateLabel.toUpperCase()}</span> (${runnerUp.daysUntil === 1 ? 'Tomorrow!' : `in ${runnerUp.daysUntil} days`}): Advance Happy Birthday to our ${runnerUp.title}, <span class="text-emerald-300 underline decoration-emerald-400">${rName.toUpperCase()} ${runnerUp.emoji}</span>!`;
 
                 const segmentHtml = `
-                    <a href="#buddy-birthday-spotlight" onclick="selectSpotlightBuddyManually('${primary.name}')" class="inline-flex items-center gap-2 hover:text-white transition">
+                    <a href="#buddy-birthday-spotlight" class="inline-flex items-center gap-2 hover:text-white transition">
                         <span>${primaryBanner}</span>
                         <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">Send B'day Wish →</span>
                     </a>
                     <span class="text-pink-400">✦</span>
-                    <a href="#buddy-birthday-spotlight" onclick="selectSpotlightBuddyManually('${runnerUp.name}')" class="inline-flex items-center gap-2 hover:text-white transition">
+                    <a href="#buddy-birthday-spotlight" class="inline-flex items-center gap-2 hover:text-white transition">
                         <span>${runnerUpBanner}</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-black">Wish ${runnerUp.name} →</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-black">Wish ${rName} →</span>
                     </a>
                     <span class="text-pink-400">✦</span>
                 `;
@@ -1913,8 +1854,8 @@
             const royaltyLabel = primary.gender === 'girl' ? 'Birthday Queen' : 'Birthday King';
             if (statusPill) {
                 statusPill.textContent = primary.isToday
-                    ? `🎉 TODAY: ${primary.name} (${primary.dateLabel})!`
-                    : `Auto • Next: ${primary.name} (${primary.dateLabel} • ${primary.daysUntil === 1 ? 'Tomorrow' : `in ${primary.daysUntil}d`})`;
+                    ? `🎉 TODAY: ${pName} (${primary.dateLabel})!`
+                    : `Auto • Next: ${pName} (${primary.dateLabel} • ${primary.daysUntil === 1 ? 'Tomorrow' : `in ${primary.daysUntil}d`})`;
             }
             if (imgEl) {
                 imgEl.style.display = 'block';
@@ -1935,13 +1876,13 @@
             }
             if (titleEl) {
                 const prefix = primary.isToday ? 'Happy Birthday,' : 'Advance Happy Birthday,';
-                titleEl.innerHTML = `${prefix} <span class="text-amber-300">${primary.name} ${primary.emoji}🎂</span>!`;
+                titleEl.innerHTML = `${prefix} <span class="text-amber-300">${pName} ${primary.emoji}🎂</span>!`;
             }
             if (descEl) {
                 descEl.innerHTML = `To our legendary <strong>${primary.title}</strong> who keeps the best vibes rolling in <strong>😍Best buddies forever🥳</strong> — wishing you an unforgettable celebration on <strong>${primary.fullDateLabel}</strong> and a year filled with happiness & treats with the Fab 8! 🎉`;
             }
             if (msgInput) {
-                const wishPrefix = primary.isToday ? `Happy Birthday ${primary.name}!` : `Advance Happy Birthday ${primary.name}!`;
+                const wishPrefix = primary.isToday ? `Happy Birthday ${pName}!` : `Advance Happy Birthday ${pName}!`;
                 msgInput.value = `${wishPrefix} ${primary.emoji}🎂 Wishing our ${primary.title} an epic ${primary.fullDateLabel} & a year full of happiness & treats! 🥳`;
             }
 
@@ -1989,36 +1930,26 @@
             updateAutoBirthdayUI();
         }
 
-        function openBirthdayManagerModal() {
+        function openBirthdayCalendarViewModal() {
             const modal = document.getElementById('birthday-manager-modal');
             const fieldsEl = document.getElementById('birthday-manager-fields');
             if (fieldsEl) {
-                fieldsEl.innerHTML = fab8Roster.map(b => {
-                    const bd = buddyBirthdays[b.name] || { month: 12, day: 7 };
-                    const monthOpts = monthNamesFull.map((mName, idx) =>
-                        `<option value="${idx + 1}" ${bd.month === idx + 1 ? 'selected' : ''}>${mName}</option>`
-                    ).join('');
-                    let dayOpts = '';
-                    for (let d = 1; d <= 31; d++) {
-                        dayOpts += `<option value="${d}" ${bd.day === d ? 'selected' : ''}>${d}</option>`;
-                    }
+                const ordered = computeUpcomingBirthdays();
+                fieldsEl.innerHTML = ordered.map(b => {
+                    const bName = b.displayName || b.name;
+                    const statusBadge = b.isToday
+                        ? `<span class="px-2.5 py-1 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-black">🎉 TODAY!</span>`
+                        : `<span class="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-200 text-xs font-bold">🔒 ${b.fullDateLabel}</span>`;
                     return `
                         <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <span class="text-xl">${b.emoji}</span>
                                 <div class="truncate">
-                                    <div class="font-display font-bold text-sm text-white">${b.name}</div>
+                                    <div class="font-display font-bold text-sm text-white">${bName}</div>
                                     <div class="text-[10px] text-slate-400 truncate">${b.title}</div>
                                 </div>
                             </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <select id="bday-month-${b.name}" aria-label="${b.name} birth month" class="px-2.5 py-1.5 rounded-xl bg-[#120d2e] border border-amber-400/35 text-xs font-bold text-amber-200 focus:outline-none">
-                                    ${monthOpts}
-                                </select>
-                                <select id="bday-day-${b.name}" aria-label="${b.name} birth day" class="px-2.5 py-1.5 rounded-xl bg-[#120d2e] border border-amber-400/35 text-xs font-bold text-white focus:outline-none">
-                                    ${dayOpts}
-                                </select>
-                            </div>
+                            <div class="shrink-0">${statusBadge}</div>
                         </div>
                     `;
                 }).join('');
@@ -2035,22 +1966,6 @@
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
             }
-        }
-
-        function saveAllBuddyBirthdays() {
-            fab8Roster.forEach(b => {
-                const mVal = Number(document.getElementById(`bday-month-${b.name}`)?.value || 12);
-                const dVal = Number(document.getElementById(`bday-day-${b.name}`)?.value || 7);
-                buddyBirthdays[b.name] = { month: mVal, day: dVal };
-            });
-            persistBirthdaysLocally();
-            publishBirthdaysToAllBrokers();
-            manualSpotlightOverride = 'AUTO';
-            const switcher = document.getElementById('spotlight-buddy-switcher');
-            if (switcher) switcher.value = 'AUTO';
-            updateAutoBirthdayUI();
-            closeBirthdayManagerModal();
-            showToast('All 8 buddy birthdays saved & synced automatically! 🎂✨', '🥳');
         }
 
         function filterSquad(category) {
@@ -2559,7 +2474,7 @@
                         if (syncPill) {
                             syncPill.textContent = '🟢 Live Multi-Device Sync Active';
                         }
-                        client.subscribe([MQTT_RETAINED_TOPIC, MQTT_WISH_EVENTS_TOPIC, MQTT_CHAT_TOPIC, MQTT_BIRTHDAYS_TOPIC], { qos: 1 }, () => {
+                        client.subscribe([MQTT_RETAINED_TOPIC, MQTT_WISH_EVENTS_TOPIC, MQTT_CHAT_TOPIC], { qos: 1 }, () => {
                             setTimeout(() => {
                                 if (!hasReceivedCloudState && (wishesData.length > 0 || deletedWishIds.size > 0)) {
                                     publishRetainedStateToAllBrokers();
@@ -2572,25 +2487,6 @@
                     });
 
                     client.on('message', (topic, message) => {
-                        if (topic === MQTT_BIRTHDAYS_TOPIC) {
-                            try {
-                                const bData = JSON.parse(message.toString());
-                                if (bData && bData.birthdays && typeof bData.birthdays === 'object') {
-                                    fab8Roster.forEach(b => {
-                                        if (bData.birthdays[b.name]) {
-                                            buddyBirthdays[b.name] = {
-                                                month: Number(bData.birthdays[b.name].month),
-                                                day: Number(bData.birthdays[b.name].day)
-                                            };
-                                        }
-                                    });
-                                    persistBirthdaysLocally();
-                                    updateAutoBirthdayUI();
-                                }
-                            } catch (e) {}
-                            return;
-                        }
-
                         if (topic === MQTT_CHAT_TOPIC) {
                             try {
                                 const chatData = JSON.parse(message.toString());
@@ -3360,19 +3256,20 @@
         // ==========================================
         function sendSpotlightBirthdayWish() {
             const target = activeSpotlightBuddy || computeUpcomingBirthdays()[0];
+            const tName = target.displayName || target.name;
             const senderInput = document.getElementById('spotlight-bday-sender');
             const msgInput = document.getElementById('spotlight-bday-msg');
             const sender = (senderInput && senderInput.value.trim()) || 'Fab 8 Squad';
-            const msg = (msgInput && msgInput.value.trim()) || `Happy Birthday ${target.name}! ${target.emoji}🎂🥳`;
+            const msg = (msgInput && msgInput.value.trim()) || `Happy Birthday ${tName}! ${target.emoji}🎂🥳`;
 
-            addNewFloatingWish(`${sender} → ${target.name} 🎂`, msg, `${target.dateLabel} B’day`);
+            addNewFloatingWish(`${sender} → ${tName} 🎂`, msg, `${target.dateLabel} B’day`);
 
             triggerConfettiBurst(0.3, 0.4);
             setTimeout(() => triggerConfettiBurst(0.7, 0.4), 220);
 
             sendCardAndOpenShareModal({
-                type: `🎂 Happy Birthday ${target.name} ${target.emoji}🥳`,
-                headline: `${target.isToday ? 'Happy Birthday' : 'Advance Happy Birthday'} ${target.name}!`,
+                type: `🎂 Happy Birthday ${tName} ${target.emoji}🥳`,
+                headline: `${target.isToday ? 'Happy Birthday' : 'Advance Happy Birthday'} ${tName}!`,
                 body: msg,
                 author: sender
             });
@@ -4141,7 +4038,6 @@
         }
 
         // Initialize all sections cleanly on page load
-        loadSavedBirthdaysOnBoot();
         updateAutoBirthdayUI();
         loadSavedWishesOnBoot();
         loadSavedChatOnBoot();
